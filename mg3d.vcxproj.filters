@@ -16,6 +16,9 @@
     <Filter Include="ImGui">
       <UniqueIdentifier>{20b87039-4315-4cc3-98c2-0fcff30b6217}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\shaders">
+      <UniqueIdentifier>{c89da913-ed0f-4359-8f70-aee51837aec3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="include\imgui\imgui.cpp">
@@ -76,6 +79,11 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include=".svnignore" />
+    <None Include="src\shaders\vert.glsl">
+      <Filter>Source Files\shaders</Filter>
+    </None>
+    <None Include="src\shaders\frag.glsl">
+      <Filter>Source Files\shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>
