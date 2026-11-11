@@ -4,6 +4,8 @@
 
 Camera::Camera()
 {
+	SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+	SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 }
 
 glm::mat4 Camera::GetViewMatrix()
@@ -40,16 +42,36 @@ void Camera::SetSpeed(float speed)
 	this->speed = speed;
 }
 
-void Camera::CameraInput(GLFWwindow* window, float deltaTime)
+void Camera::OnKeyPress(int key)
 {
-	float currSpeed = speed * deltaTime;
+	float currSpeed = speed * 0.016f;//deltaTime;
 
-	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+	if (key == GLFW_KEY_W)
 		position += currSpeed * GetDirection();
-	if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+	if (key == GLFW_KEY_A)
 		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
-	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+	if (key == GLFW_KEY_S)
 		position -= currSpeed * GetDirection();
-	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+	if (key == GLFW_KEY_D)
 		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+}
+
+void Camera::OnKeyRelease(int key)
+{
+}
+
+void Camera::OnMouseMove(int x, int y)
+{
+}
+
+void Camera::OnMouseButtonPress(int button)
+{
+}
+
+void Camera::OnMouseButtonRelease(int button)
+{
+}
+
+void Camera::OnMouseScroll(int xOffset, int yOffset)
+{
 }

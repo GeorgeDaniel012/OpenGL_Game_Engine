@@ -8,39 +8,51 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "utils/shader.h"
 #include "utils/camera.h"
+#include "utils/input_controller.h"
+#include "utils/input_manager.h"
 
-class Application {
+class Scene : public InputController {
 public:
-	void Run();
-private:
+	void OnKeyPress(int key) override;
+	void OnKeyRelease(int key) override;
+	void OnMouseMove(int x, int y) override;
+	void OnMouseButtonPress(int button) override;
+	void OnMouseButtonRelease(int button) override;
+	void OnMouseScroll(int xOffset, int yOffset) override;
+
 	void CalculateDeltaTime();
 	void ProcessInput();
 	void Init();
 	void Render();
 
 	GLFWwindow* window;
+	Camera camera;
+private:
 	unsigned int VAO, VBO, EBO;
 	std::unordered_map<std::string, Shader*> shaders;
-	Camera camera;
 	float lastTime, deltaTime;
 };
 
-void Application::CalculateDeltaTime()
+void Scene::CalculateDeltaTime()
 {
 	float currentTime = glfwGetTime();
 	deltaTime = currentTime - lastTime;
 	lastTime = currentTime;
 }
 
-void Application::ProcessInput() {
-	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-		glfwSetWindowShouldClose(window, true);
-	}
+void Scene::ProcessInput() {
+	//if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+	//	glfwSetWindowShouldClose(window, true);
+	//}
 
-	camera.CameraInput(window, deltaTime);
+	//camera.CameraInput(window, deltaTime);
 }
 
-void Application::Init() {
+void Scene::Init() {
+	camera.SetPosition(glm::vec3(-3.0f, 0.0f, 0.0f));
+	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
+	glViewport(0, 0, 800, 600);
+
 	float vertices[] = {
 		-0.5f, -0.5f, -0.5f,
 		 0.5f, -0.5f, -0.5f,
@@ -109,10 +121,7 @@ void Application::Init() {
 	glBindVertexArray(0);
 }
 
-void Application::Render() {
-	ProcessInput();
-	glfwPollEvents();
-
+void Scene::Render() {
 	glm::vec4 clearColor = { 0.5f, 0.5f, 0.5f, 1.f };
 	glClearColor(clearColor.x, clearColor.y, clearColor.z, clearColor.w);
 	glEnable(GL_DEPTH_TEST);
@@ -151,17 +160,46 @@ void Application::Render() {
 	glfwSwapBuffers(window);
 }
 
-void Application::Run() {
+void Scene::OnKeyPress(int key)
+{
+	if (key == GLFW_KEY_ESCAPE) {
+		glfwSetWindowShouldClose(window, true);
+	}
+}
+
+void Scene::OnKeyRelease(int key)
+{
+}
+
+void Scene::OnMouseMove(int x, int y)
+{
+}
+
+void Scene::OnMouseButtonPress(int button)
+{
+}
+
+void Scene::OnMouseButtonRelease(int button)
+{
+}
+
+void Scene::OnMouseScroll(int xOffset, int yOffset)
+{
+}
+
+int main() {
+	Scene scene;
+
 	glfwInit();
 
-	window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
-	if (window == NULL)
+	scene.window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
+	if (scene.window == NULL)
 	{
 		std::cout << "Failed to create GLFW window" << std::endl;
 		glfwTerminate();
-		exit(- 1);
+		exit(-1);
 	}
-	glfwMakeContextCurrent(window);
+	glfwMakeContextCurrent(scene.window);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 	{
@@ -169,27 +207,22 @@ void Application::Run() {
 		exit(-1);
 	}
 
-	Init();
-
-	camera.SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
-	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
-	glViewport(0, 0, 800, 600);
+	InputManager inputManager(scene.window);
+	inputManager.AddController(&scene);
+	inputManager.AddController(&scene.camera);
+	scene.Init();
 
 	ImGui::CreateContext();
-	ImGui_ImplGlfw_InitForOpenGL(window, true);
+	ImGui_ImplGlfw_InitForOpenGL(scene.window, true);
 	ImGui_ImplOpenGL3_Init();
 
-	while (!glfwWindowShouldClose(window))
+	while (!glfwWindowShouldClose(scene.window))
 	{
-		CalculateDeltaTime();
-		Render();
+		scene.CalculateDeltaTime();
+		scene.Render();
+		glfwPollEvents();
+		scene.ProcessInput();
 	}
 
 	glfwTerminate();
-}
-
-int main() {
-	Application app;
-
-	app.Run();
 }

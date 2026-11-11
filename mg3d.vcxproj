@@ -143,6 +143,7 @@
     <ClCompile Include="src\glad.c" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\utils\camera.cpp" />
+    <ClCompile Include="src\utils\input_manager.cpp" />
     <ClCompile Include="src\utils\mesh.cpp" />
     <ClCompile Include="src\utils\shader.cpp" />
   </ItemGroup>
@@ -157,6 +158,8 @@
     <ClInclude Include="include\imgui\imstb_textedit.h" />
     <ClInclude Include="include\imgui\imstb_truetype.h" />
     <ClInclude Include="src\utils\camera.h" />
+    <ClInclude Include="src\utils\input_controller.h" />
+    <ClInclude Include="src\utils\input_manager.h" />
     <ClInclude Include="src\utils\mesh.h" />
     <ClInclude Include="src\utils\shader.h" />
     <ClInclude Include="src\utils\vertex.h" />
