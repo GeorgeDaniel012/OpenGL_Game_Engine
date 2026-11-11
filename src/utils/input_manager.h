@@ -9,10 +9,14 @@ public:
 	void AddController(InputController* controller);
 
 	void ProcessKey(int key, int action);
+	void ProcessMouseMove(double xpos, double ypos);
 	void ProcessMouseButton(int button, int action);
+	void ProcessMouseScroll(double xOffset, double yOffset);
 
 	static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+	static void MouseMoveCallback(GLFWwindow* window, double xpos, double ypos);
 	static void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+	static void MouseScrollCallback(GLFWwindow* window, double xoffset, double yoffset);
 
 	static InputManager* instance;
 private:

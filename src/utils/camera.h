@@ -15,11 +15,13 @@ public:
 	
 	void OnKeyPress(int key) override;
 	void OnKeyRelease(int key) override;
-	void OnMouseMove(int x, int y) override;
+	void OnMouseMove(double x, double y) override;
 	void OnMouseButtonPress(int button) override;
 	void OnMouseButtonRelease(int button) override;
-	void OnMouseScroll(int xOffset, int yOffset) override;
+	void OnMouseScroll(double xOffset, double yOffset) override;
 private:
 	glm::vec3 position, rotation;
 	float speed = 10.f;
+	float lastX = 0.5f, lastY = 0.5f;
+	float sensitivity = 0.1f;
 };

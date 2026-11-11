@@ -15,10 +15,10 @@ class Scene : public InputController {
 public:
 	void OnKeyPress(int key) override;
 	void OnKeyRelease(int key) override;
-	void OnMouseMove(int x, int y) override;
+	void OnMouseMove(double x, double y) override;
 	void OnMouseButtonPress(int button) override;
 	void OnMouseButtonRelease(int button) override;
-	void OnMouseScroll(int xOffset, int yOffset) override;
+	void OnMouseScroll(double xOffset, double yOffset) override;
 
 	void CalculateDeltaTime();
 	void ProcessInput();
@@ -52,6 +52,7 @@ void Scene::Init() {
 	camera.SetPosition(glm::vec3(-3.0f, 0.0f, 0.0f));
 	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 	glViewport(0, 0, 800, 600);
+	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
 	float vertices[] = {
 		-0.5f, -0.5f, -0.5f,
@@ -171,7 +172,7 @@ void Scene::OnKeyRelease(int key)
 {
 }
 
-void Scene::OnMouseMove(int x, int y)
+void Scene::OnMouseMove(double x, double y)
 {
 }
 
@@ -183,7 +184,7 @@ void Scene::OnMouseButtonRelease(int button)
 {
 }
 
-void Scene::OnMouseScroll(int xOffset, int yOffset)
+void Scene::OnMouseScroll(double xOffset, double yOffset)
 {
 }
 

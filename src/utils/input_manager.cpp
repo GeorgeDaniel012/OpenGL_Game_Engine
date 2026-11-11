@@ -8,7 +8,9 @@ InputManager::InputManager(GLFWwindow* window)
 	instance = this;
 
 	glfwSetKeyCallback(window, KeyCallback);
+	glfwSetCursorPosCallback(window, MouseMoveCallback);
 	glfwSetMouseButtonCallback(window, MouseButtonCallback);
+	glfwSetScrollCallback(window, MouseScrollCallback);
 }
 
 void InputManager::AddController(InputController* controller)
@@ -30,6 +32,12 @@ void InputManager::ProcessKey(int key, int action)
 	}
 }
 
+void InputManager::ProcessMouseMove(double xpos, double ypos)
+{
+	for (auto cont : controllers)
+		cont->OnMouseMove(xpos, ypos);
+}
+
 void InputManager::ProcessMouseButton(int button, int action)
 {
 	if (!instance) return;
@@ -44,15 +52,33 @@ void InputManager::ProcessMouseButton(int button, int action)
 	}
 }
 
+void InputManager::ProcessMouseScroll(double xOffset, double yOffset)
+{
+	for (auto cont : controllers)
+		cont->OnMouseScroll(xOffset, yOffset);
+}
+
 void InputManager::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
 	if (instance)
 		instance->ProcessKey(key, action);
 }
 
+void InputManager::MouseMoveCallback(GLFWwindow* window, double xpos, double ypos)
+{
+	if (instance)
+		instance->ProcessMouseMove(xpos, ypos);
+}
+
 void InputManager::MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 {
 	if (instance)
 		instance->ProcessMouseButton(button, action);
+}
+
+void InputManager::MouseScrollCallback(GLFWwindow* window, double xoffset, double yoffset)
+{
+	if (instance)
+		instance->ProcessMouseScroll(xoffset, yoffset);
 }
 

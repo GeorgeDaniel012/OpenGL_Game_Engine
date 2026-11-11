@@ -60,8 +60,20 @@ void Camera::OnKeyRelease(int key)
 {
 }
 
-void Camera::OnMouseMove(int x, int y)
+void Camera::OnMouseMove(double x, double y)
 {
+	float deltaX = x - lastX;
+	float deltaY = y - lastY;
+	lastX = x;
+	lastY = y;
+
+	rotation.x -= deltaY * sensitivity;
+	rotation.y += deltaX * sensitivity;
+
+	if (rotation.x > 89.f)
+		rotation.x = 89.f;
+	if (rotation.y > 89.f)
+		rotation.y = 89.f;
 }
 
 void Camera::OnMouseButtonPress(int button)
@@ -72,6 +84,6 @@ void Camera::OnMouseButtonRelease(int button)
 {
 }
 
-void Camera::OnMouseScroll(int xOffset, int yOffset)
+void Camera::OnMouseScroll(double xOffset, double yOffset)
 {
 }
