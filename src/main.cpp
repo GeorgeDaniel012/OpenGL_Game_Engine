@@ -10,6 +10,7 @@
 #include "utils/camera.h"
 #include "utils/input_controller.h"
 #include "utils/input_manager.h"
+#include "utils/mesh.h"
 
 class Scene : public InputController {
 public:
@@ -27,8 +28,8 @@ public:
 
 	GLFWwindow* window;
 	Camera camera;
+	std::unordered_map<std::string, Model*> models;
 private:
-	unsigned int VAO, VBO, EBO;
 	std::unordered_map<std::string, Shader*> shaders;
 	float lastTime, deltaTime;
 };
@@ -41,85 +42,19 @@ void Scene::CalculateDeltaTime()
 }
 
 void Scene::ProcessInput() {
-	//if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-	//	glfwSetWindowShouldClose(window, true);
-	//}
 
-	//camera.CameraInput(window, deltaTime);
 }
 
 void Scene::Init() {
-	camera.SetPosition(glm::vec3(-3.0f, 0.0f, 0.0f));
+	camera.SetPosition(glm::vec3(-1.0f, 0.0f, 0.0f));
 	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 	glViewport(0, 0, 800, 600);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
-	float vertices[] = {
-		-0.5f, -0.5f, -0.5f,
-		 0.5f, -0.5f, -0.5f,
-		 0.5f,  0.5f, -0.5f,
-		 0.5f,  0.5f, -0.5f,
-		-0.5f,  0.5f, -0.5f,
-		-0.5f, -0.5f, -0.5f,
-
-		-0.5f, -0.5f,  0.5f,
-		 0.5f, -0.5f,  0.5f,
-		 0.5f,  0.5f,  0.5f,
-		 0.5f,  0.5f,  0.5f,
-		-0.5f,  0.5f,  0.5f,
-		-0.5f, -0.5f,  0.5f,
-
-		-0.5f,  0.5f,  0.5f,
-		-0.5f,  0.5f, -0.5f,
-		-0.5f, -0.5f, -0.5f,
-		-0.5f, -0.5f, -0.5f,
-		-0.5f, -0.5f,  0.5f,
-		-0.5f,  0.5f,  0.5f,
-
-		 0.5f,  0.5f,  0.5f,
-		 0.5f,  0.5f, -0.5f,
-		 0.5f, -0.5f, -0.5f,
-		 0.5f, -0.5f, -0.5f,
-		 0.5f, -0.5f,  0.5f,
-		 0.5f,  0.5f,  0.5f,
-
-		-0.5f, -0.5f, -0.5f,
-		 0.5f, -0.5f, -0.5f,
-		 0.5f, -0.5f,  0.5f,
-		 0.5f, -0.5f,  0.5f,
-		-0.5f, -0.5f,  0.5f,
-		-0.5f, -0.5f, -0.5f,
-
-		-0.5f,  0.5f, -0.5f,
-		 0.5f,  0.5f, -0.5f,
-		 0.5f,  0.5f,  0.5f,
-		 0.5f,  0.5f,  0.5f,
-		-0.5f,  0.5f,  0.5f,
-		-0.5f,  0.5f, -0.5f,
-	};
-
-	unsigned int indices[] = {
-		0, 1, 2,
-		1, 2, 3,
-	};
-
-	glGenVertexArrays(1, &VAO);
-	glBindVertexArray(VAO);
-
-	glGenBuffers(1, &VBO);
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-	glGenBuffers(1, &EBO);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
-
 	shaders["shader1"] = new Shader("src/shaders/vert.glsl", "src/shaders/frag.glsl");
-
-	glBindVertexArray(0);
+	models["box"] = new Model("resources/box.obj");
+	models["cone"] = new Model("resources/cone.obj");
+	models["skull"] = new Model("resources/skull.obj");
 }
 
 void Scene::Render() {
@@ -132,11 +67,11 @@ void Scene::Render() {
 	ImGui_ImplGlfw_NewFrame();
 	ImGui::NewFrame();
 
-	{
-		ImGui::Begin("imgui test");
-		ImGui::Text("hello!!!");
-		ImGui::End();
-	}
+	//{
+	//	ImGui::Begin("imgui test");
+	//	ImGui::Text("hello!!!");
+	//	ImGui::End();
+	//}
 
 	glm::mat4 modelMatrix = glm::mat4(1);
 	modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
@@ -145,15 +80,15 @@ void Scene::Render() {
 	glm::mat4 viewMatrix = camera.GetViewMatrix();
 	glm::mat4 projMatrix = glm::perspective(glm::radians(45.f), 800.f / 600.f, 0.1f, 100.f);
 
-	//glUseProgram(shaders["shader1"]->programId);
 	shaders["shader1"]->Use();
 
 	shaders["shader1"]->SetUniform("modelMatrix", modelMatrix);
 	shaders["shader1"]->SetUniform("viewMatrix", viewMatrix);
 	shaders["shader1"]->SetUniform("projMatrix", projMatrix);
 
-	glBindVertexArray(VAO);
-	glDrawArrays(GL_TRIANGLES, 0, 36);
+	//models["box"]->Draw(shaders["shader1"]);
+	//models["cone"]->Draw(shaders["shader1"]);
+	models["skull"]->Draw(shaders["shader1"]);
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

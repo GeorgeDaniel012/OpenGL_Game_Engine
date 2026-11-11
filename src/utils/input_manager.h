@@ -22,4 +22,7 @@ public:
 private:
 	GLFWwindow* window;
 	std::vector<InputController*> controllers;
+
+	bool keys[GLFW_KEY_LAST + 1];
+	bool buttons[GLFW_MOUSE_BUTTON_LAST + 1];
 };

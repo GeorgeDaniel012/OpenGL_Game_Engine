@@ -54,6 +54,10 @@ void Camera::OnKeyPress(int key)
 		position -= currSpeed * GetDirection();
 	if (key == GLFW_KEY_D)
 		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+	if (key == GLFW_KEY_Q)
+		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 0, 1)));
+	if (key == GLFW_KEY_E)
+		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 0, 1)));
 }
 
 void Camera::OnKeyRelease(int key)
