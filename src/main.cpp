@@ -47,7 +47,7 @@ void Scene::ProcessInput() {
 
 void Scene::Init() {
 	camera.SetPosition(glm::vec3(1.0f, 0.0f, 0.0f));
-	camera.SetRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 	glViewport(0, 0, 800, 600);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 

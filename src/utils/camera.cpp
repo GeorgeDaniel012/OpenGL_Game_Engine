@@ -55,9 +55,9 @@ void Camera::OnKeyPress(int key)
 	if (key == GLFW_KEY_D)
 		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
 	if (key == GLFW_KEY_Q)
-		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 0, 1)));
+		position -= currSpeed * glm::vec3(0, 1, 0);
 	if (key == GLFW_KEY_E)
-		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 0, 1)));
+		position += currSpeed * glm::vec3(0, 1, 0);
 }
 
 void Camera::OnKeyRelease(int key)
@@ -76,8 +76,8 @@ void Camera::OnMouseMove(double x, double y)
 
 	if (rotation.x > 89.f)
 		rotation.x = 89.f;
-	if (rotation.y > 89.f)
-		rotation.y = 89.f;
+	if (rotation.x < -89.f)
+		rotation.x = -89.f;
 }
 
 void Camera::OnMouseButtonPress(int button)
