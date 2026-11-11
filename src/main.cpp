@@ -46,8 +46,8 @@ void Scene::ProcessInput() {
 }
 
 void Scene::Init() {
-	camera.SetPosition(glm::vec3(-1.0f, 0.0f, 0.0f));
-	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
+	camera.SetPosition(glm::vec3(1.0f, 0.0f, 0.0f));
+	camera.SetRotation(glm::vec3(0.0f, 0.0f, 0.0f));
 	glViewport(0, 0, 800, 600);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -55,6 +55,7 @@ void Scene::Init() {
 	models["box"] = new Model("resources/box.obj");
 	models["cone"] = new Model("resources/cone.obj");
 	models["skull"] = new Model("resources/skull.obj");
+	models["pony"] = new Model("resources/pony/Pony_cartoon.obj");
 }
 
 void Scene::Render() {
@@ -74,7 +75,8 @@ void Scene::Render() {
 	//}
 
 	glm::mat4 modelMatrix = glm::mat4(1);
-	modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
+	modelMatrix = glm::scale(modelMatrix, glm::vec3(0.01f));
+	//modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
 	//glm::mat4 viewMatrix = glm::translate(glm::mat4(1), glm::vec3(0.0f, 0.0f, -3.0f));
 	//viewMatrix = glm::rotate(viewMatrix, glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 	glm::mat4 viewMatrix = camera.GetViewMatrix();
@@ -88,7 +90,8 @@ void Scene::Render() {
 
 	//models["box"]->Draw(shaders["shader1"]);
 	//models["cone"]->Draw(shaders["shader1"]);
-	models["skull"]->Draw(shaders["shader1"]);
+	//models["skull"]->Draw(shaders["shader1"]);
+	models["pony"]->Draw(shaders["shader1"]);
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

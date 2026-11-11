@@ -4,10 +4,11 @@
 #include <assimp/postprocess.h>
 #include <glm/vec2.hpp>
 #include <glm/vec3.hpp>
+#include "texture_manip.h"
 #include "mesh.h"
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Material>& materials)
-	: vertices(vertices), indices(indices), materials(materials)
+Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material)
+	: vertices(vertices), indices(indices), material(material)
 {
 	glGenVertexArrays(1, &VAO);
 	glBindVertexArray(VAO);
@@ -37,24 +38,25 @@ void Mesh::Render(Shader* shader)
 	int specularNr = 0;
 	std::string currTypeNr;
 
-	for (auto &material : materials) {
-		for (auto &texture : material.textures) {
-			glActiveTexture(GL_TEXTURE0 + currTexture);
+	for (auto &texture : material.textures) {
+		glActiveTexture(GL_TEXTURE0 + currTexture);
 
-			if (texture.type == "texture_diffuse") {
-				currTypeNr = std::to_string(diffuseNr);
-				diffuseNr++;
-			}
-			else if (texture.type == "texture_specular") {
-				currTypeNr = std::to_string(specularNr);
-				specularNr++;
-			}
-
-			shader->SetUniform(("mat_" + texture.type + currTypeNr).c_str(), currTexture);
-			glBindTexture(GL_TEXTURE_2D, texture.id);
-
-			currTexture++;
+		if (texture.type == "texture_diffuse") {
+			currTypeNr = std::to_string(diffuseNr);
+			diffuseNr++;
 		}
+		else if (texture.type == "texture_specular") {
+			currTypeNr = std::to_string(specularNr);
+			specularNr++;
+		}
+		else continue;
+
+		std::string uniformName = "mat_" + texture.type + currTypeNr;
+
+		shader->SetUniform(uniformName.c_str(), currTexture);
+		glBindTexture(GL_TEXTURE_2D, texture.id);
+
+		currTexture++;
 	}
 
 	glActiveTexture(GL_TEXTURE0);
@@ -77,7 +79,7 @@ Model::Model(std::string path)
 
 	dir = path.substr(0, path.find_last_of('/'));
 
-	processNode(scene->mRootNode, scene);
+	ProcessNode(scene->mRootNode, scene);
 }
 
 void Model::Draw(Shader* shader)
@@ -87,23 +89,23 @@ void Model::Draw(Shader* shader)
 	}
 }
 
-void Model::processNode(aiNode* node, const aiScene* scene)
+void Model::ProcessNode(aiNode* node, const aiScene* scene)
 {
 	for (int i = 0; i < node->mNumMeshes; i++) {
 		aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-		meshes.push_back(processMesh(mesh, scene));
+		meshes.push_back(ProcessMesh(mesh, scene));
 	}
 
 	for (int i = 0; i < node->mNumChildren; i++) {
-		processNode(node->mChildren[i], scene);
+		ProcessNode(node->mChildren[i], scene);
 	}
 }
 
-Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
+Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 {
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
-	std::vector<Material> materials;
+	Material material;
 
 	for (int i = 0; i < mesh->mNumVertices; i++) {
 		Vertex vert;
@@ -139,5 +141,47 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	return Mesh(vertices, indices, materials);
+	if (mesh->mMaterialIndex >= 0) {
+		aiMaterial* mat = scene->mMaterials[mesh->mMaterialIndex];
+
+		std::vector<aiTextureType> supportedTypes({ 
+			aiTextureType_DIFFUSE, aiTextureType_SPECULAR 
+		});
+
+		for (auto &type : supportedTypes) {
+			std::vector<Texture> textures = GetMaterialTextures(mat, type);
+
+			material.textures.insert(
+				material.textures.end(),
+				textures.begin(),
+				textures.end()
+			);
+		}
+	}
+
+	return Mesh(vertices, indices, material);
+}
+
+std::vector<Texture> Model::GetMaterialTextures(aiMaterial* mat, aiTextureType type)
+{
+	std::vector<Texture> textures;
+
+	for (int j = 0; j < mat->GetTextureCount(type); j++) {
+		aiString str;
+		mat->GetTexture(type, j, &str);
+
+		Texture texture;
+		texture.id = LoadTexture(str.C_Str(), dir);
+
+		if (type == aiTextureType_DIFFUSE) {
+			texture.type = "texture_diffuse";
+		}
+		else if (type == aiTextureType_SPECULAR) {
+			texture.type = "texture_specular";
+		}
+
+		textures.push_back(texture);
+	}
+
+	return textures;
 }

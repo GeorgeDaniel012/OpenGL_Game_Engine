@@ -63,6 +63,9 @@
     <ClCompile Include="src\utils\input_manager.cpp">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
+    <ClCompile Include="src\utils\texture_manip.cpp">
+      <Filter>Source Files\utils</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\imgui\imconfig.h">
@@ -105,6 +108,9 @@
       <Filter>Source Files\utils</Filter>
     </ClInclude>
     <ClInclude Include="src\utils\input_manager.h">
+      <Filter>Source Files\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\texture_manip.h">
       <Filter>Source Files\utils</Filter>
     </ClInclude>
   </ItemGroup>

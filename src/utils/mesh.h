@@ -27,11 +27,11 @@ struct Material {
 
 class Mesh {
 public:
-	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Material>& materials);
+	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material);
 
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
-	std::vector<Material> materials;
+	Material material;
 
 	void Render(Shader* shader);
 private:
@@ -47,6 +47,7 @@ private:
 	std::vector<Mesh> meshes;
 	std::string dir;
 
-	void processNode(aiNode* node, const aiScene *scene);
-	Mesh processMesh(aiMesh* mesh, const aiScene *scene);
+	void ProcessNode(aiNode* node, const aiScene *scene);
+	Mesh ProcessMesh(aiMesh* mesh, const aiScene *scene);
+	std::vector<Texture> GetMaterialTextures(aiMaterial* mat, aiTextureType type);
 };
