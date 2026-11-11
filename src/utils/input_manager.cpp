@@ -23,10 +23,14 @@ void InputManager::ProcessKey(int key, int action)
 	if (!instance) return;
 
 	if (action == GLFW_PRESS) {
+		keys[key] = true;
+
 		for (auto cont : controllers)
 			cont->OnKeyPress(key);
 	}
 	else if (action == GLFW_RELEASE) {
+		keys[key] = false;
+
 		for (auto cont : controllers)
 			cont->OnKeyRelease(key);
 	}
@@ -43,10 +47,14 @@ void InputManager::ProcessMouseButton(int button, int action)
 	if (!instance) return;
 
 	if (action == GLFW_PRESS) {
+		buttons[button] = true;
+
 		for (auto cont : controllers)
 			cont->OnMouseButtonPress(button);
 	}
 	else if (action == GLFW_RELEASE) {
+		buttons[button] = false;
+
 		for (auto cont : controllers)
 			cont->OnMouseButtonRelease(button);
 	}
@@ -56,6 +64,12 @@ void InputManager::ProcessMouseScroll(double xOffset, double yOffset)
 {
 	for (auto cont : controllers)
 		cont->OnMouseScroll(xOffset, yOffset);
+}
+
+void InputManager::ProcessInput(float deltaTime)
+{
+	for (auto cont : controllers)
+		cont->ProcessInput(deltaTime);
 }
 
 void InputManager::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
@@ -80,5 +94,15 @@ void InputManager::MouseScrollCallback(GLFWwindow* window, double xoffset, doubl
 {
 	if (instance)
 		instance->ProcessMouseScroll(xoffset, yoffset);
+}
+
+bool InputManager::KeyHeld(int key)
+{
+	return keys[key];
+}
+
+bool InputManager::MouseButtonHeld(int button)
+{
+	return buttons[button];
 }
 

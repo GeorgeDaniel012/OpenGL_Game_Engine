@@ -1,6 +1,7 @@
 #include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include "camera.h"
+#include "input_manager.h"
 
 Camera::Camera()
 {
@@ -44,20 +45,20 @@ void Camera::SetSpeed(float speed)
 
 void Camera::OnKeyPress(int key)
 {
-	float currSpeed = speed * 0.016f;//deltaTime;
+	//float currSpeed = speed * 0.016f;//deltaTime;
 
-	if (key == GLFW_KEY_W)
-		position += currSpeed * GetDirection();
-	if (key == GLFW_KEY_A)
-		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
-	if (key == GLFW_KEY_S)
-		position -= currSpeed * GetDirection();
-	if (key == GLFW_KEY_D)
-		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
-	if (key == GLFW_KEY_Q)
-		position -= currSpeed * glm::vec3(0, 1, 0);
-	if (key == GLFW_KEY_E)
-		position += currSpeed * glm::vec3(0, 1, 0);
+	//if (key == GLFW_KEY_W)
+	//	position += currSpeed * GetDirection();
+	//if (key == GLFW_KEY_A)
+	//	position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+	//if (key == GLFW_KEY_S)
+	//	position -= currSpeed * GetDirection();
+	//if (key == GLFW_KEY_D)
+	//	position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+	//if (key == GLFW_KEY_Q)
+	//	position -= currSpeed * glm::vec3(0, 1, 0);
+	//if (key == GLFW_KEY_E)
+	//	position += currSpeed * glm::vec3(0, 1, 0);
 }
 
 void Camera::OnKeyRelease(int key)
@@ -90,4 +91,22 @@ void Camera::OnMouseButtonRelease(int button)
 
 void Camera::OnMouseScroll(double xOffset, double yOffset)
 {
+}
+
+void Camera::ProcessInput(float deltaTime)
+{
+	float currSpeed = speed * deltaTime;
+
+	if (InputManager::instance->KeyHeld(GLFW_KEY_W))
+		position += currSpeed * GetDirection();
+	if (InputManager::instance->KeyHeld(GLFW_KEY_A))
+		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+	if (InputManager::instance->KeyHeld(GLFW_KEY_S))
+		position -= currSpeed * GetDirection();
+	if (InputManager::instance->KeyHeld(GLFW_KEY_D))
+		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+	if (InputManager::instance->KeyHeld(GLFW_KEY_Q))
+		position -= currSpeed * glm::vec3(0, 1, 0);
+	if (InputManager::instance->KeyHeld(GLFW_KEY_E))
+		position += currSpeed * glm::vec3(0, 1, 0);
 }

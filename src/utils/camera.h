@@ -19,6 +19,7 @@ public:
 	void OnMouseButtonPress(int button) override;
 	void OnMouseButtonRelease(int button) override;
 	void OnMouseScroll(double xOffset, double yOffset) override;
+	void ProcessInput(float deltaTime) override;
 private:
 	glm::vec3 position, rotation;
 	float speed = 10.f;

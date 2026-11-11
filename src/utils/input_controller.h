@@ -10,4 +10,5 @@ public:
 	virtual void OnMouseButtonPress(int button) = 0;
 	virtual void OnMouseButtonRelease(int button) = 0;
 	virtual void OnMouseScroll(double xOffset, double yOffset) = 0;
+	virtual void ProcessInput(float deltaTime) = 0;
 };

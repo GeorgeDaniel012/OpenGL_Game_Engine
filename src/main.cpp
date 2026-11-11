@@ -20,8 +20,9 @@ public:
 	void OnMouseButtonPress(int button) override;
 	void OnMouseButtonRelease(int button) override;
 	void OnMouseScroll(double xOffset, double yOffset) override;
+	void ProcessInput(float deltaTime) override;
 
-	void CalculateDeltaTime();
+	float CalculateDeltaTime();
 	void ProcessInput();
 	void Init();
 	void Render();
@@ -34,11 +35,12 @@ private:
 	float lastTime, deltaTime;
 };
 
-void Scene::CalculateDeltaTime()
+float Scene::CalculateDeltaTime()
 {
 	float currentTime = glfwGetTime();
 	deltaTime = currentTime - lastTime;
 	lastTime = currentTime;
+	return deltaTime;
 }
 
 void Scene::ProcessInput() {
@@ -126,6 +128,10 @@ void Scene::OnMouseScroll(double xOffset, double yOffset)
 {
 }
 
+void Scene::ProcessInput(float deltaTime)
+{
+}
+
 int main() {
 	Scene scene;
 
@@ -157,8 +163,8 @@ int main() {
 
 	while (!glfwWindowShouldClose(scene.window))
 	{
-		scene.CalculateDeltaTime();
 		scene.Render();
+		inputManager.ProcessInput(scene.CalculateDeltaTime());
 		glfwPollEvents();
 		scene.ProcessInput();
 	}
