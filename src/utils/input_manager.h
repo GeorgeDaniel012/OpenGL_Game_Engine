@@ -7,6 +7,8 @@ public:
 	InputManager(GLFWwindow* window);
 
 	void AddController(InputController* controller);
+	void ClearControllers();
+	void RemoveController(InputController* controller);
 
 	void ProcessKey(int key, int action);
 	void ProcessMouseMove(double xpos, double ypos);

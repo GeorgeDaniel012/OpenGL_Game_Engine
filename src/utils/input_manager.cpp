@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "input_manager.h"
 
 InputManager* InputManager::instance = nullptr;
@@ -16,6 +17,18 @@ InputManager::InputManager(GLFWwindow* window)
 void InputManager::AddController(InputController* controller)
 {
 	controllers.push_back(controller);
+}
+
+void InputManager::ClearControllers()
+{
+	controllers.clear();
+}
+
+void InputManager::RemoveController(InputController* controller)
+{
+	controllers.erase(
+		std::remove(controllers.begin(), controllers.end(), controller), controllers.end()
+	);
 }
 
 void InputManager::ProcessKey(int key, int action)

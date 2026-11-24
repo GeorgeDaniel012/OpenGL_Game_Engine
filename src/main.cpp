@@ -25,11 +25,6 @@ public:
 
 	void Init() override;
 	void Render() override;
-
-	GLFWwindow* window;
-	Camera camera;
-	std::unordered_map<std::string, Model*> models;
-	std::unordered_map<std::string, Shader*> shaders;
 };
 
 void MainScene::Init() {
@@ -119,40 +114,31 @@ void MainScene::ProcessInput(float deltaTime)
 }
 
 int main() {
-	MainScene scene;
-
 	glfwInit();
 
-	scene.window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
-	if (scene.window == NULL)
+	GLFWwindow* window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
+	if (window == NULL)
 	{
 		std::cout << "Failed to create GLFW window" << std::endl;
 		glfwTerminate();
 		exit(-1);
 	}
-	glfwMakeContextCurrent(scene.window);
+	glfwMakeContextCurrent(window);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 	{
 		std::cout << "Failed to initialize GLAD" << std::endl;
 		exit(-1);
 	}
-
-	InputManager inputManager(scene.window);
-	inputManager.AddController(&scene);
-	inputManager.AddController(&scene.camera);
-	scene.Init();
+	InputManager inputManager(window);
 
 	ImGui::CreateContext();
-	ImGui_ImplGlfw_InitForOpenGL(scene.window, true);
+	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init();
 
-	while (!glfwWindowShouldClose(scene.window))
-	{
-		scene.Render();
-		inputManager.ProcessInput(Scene::CalculateDeltaTime());
-		glfwPollEvents();
-	}
+	MainScene scene;
+	scene.Load(window);
+	scene.Unload();
 
 	glfwTerminate();
 }
