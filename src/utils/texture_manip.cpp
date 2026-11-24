@@ -11,8 +11,8 @@ unsigned int LoadTexture(const char* path, const std::string dir)
 {
 	std::string file = dir + '/' + path;
 
-	unsigned int textureID;
-	glGenTextures(1, &textureID);
+	unsigned int textureId;
+	glGenTextures(1, &textureId);
 
 	int width, height, channels;
 	unsigned char* data = stbi_load(file.c_str(), &width, &height, &channels, 0);
@@ -28,7 +28,7 @@ unsigned int LoadTexture(const char* path, const std::string dir)
 		else if (channels == 4)
 			format = GL_RGBA;
 
-		glBindTexture(GL_TEXTURE_2D, textureID);
+		glBindTexture(GL_TEXTURE_2D, textureId);
 		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
 		glGenerateMipmap(GL_TEXTURE_2D);
 
@@ -45,5 +45,5 @@ unsigned int LoadTexture(const char* path, const std::string dir)
 		stbi_image_free(data);
 	}
 
-	return textureID;
+	return textureId;
 }

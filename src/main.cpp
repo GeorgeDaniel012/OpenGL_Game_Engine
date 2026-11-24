@@ -11,8 +11,9 @@
 #include "utils/input_controller.h"
 #include "utils/input_manager.h"
 #include "utils/mesh.h"
+#include "utils/scene.h"
 
-class Scene : public InputController {
+class MainScene : public Scene {
 public:
 	void OnKeyPress(int key) override;
 	void OnKeyRelease(int key) override;
@@ -22,45 +23,30 @@ public:
 	void OnMouseScroll(double xOffset, double yOffset) override;
 	void ProcessInput(float deltaTime) override;
 
-	float CalculateDeltaTime();
-	void ProcessInput();
-	void Init();
-	void Render();
+	void Init() override;
+	void Render() override;
 
 	GLFWwindow* window;
 	Camera camera;
 	std::unordered_map<std::string, Model*> models;
-private:
 	std::unordered_map<std::string, Shader*> shaders;
-	float lastTime, deltaTime;
 };
 
-float Scene::CalculateDeltaTime()
-{
-	float currentTime = glfwGetTime();
-	deltaTime = currentTime - lastTime;
-	lastTime = currentTime;
-	return deltaTime;
-}
-
-void Scene::ProcessInput() {
-
-}
-
-void Scene::Init() {
-	camera.SetPosition(glm::vec3(1.0f, 0.0f, 0.0f));
-	camera.SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
+void MainScene::Init() {
+	camera.SetPosition(glm::vec3(10.0f, 5.0f, 0.0f));
+	camera.SetRotation(glm::vec3(0.0f, 0.0f, 0.0f));
 	glViewport(0, 0, 800, 600);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
 	shaders["shader1"] = new Shader("src/shaders/vert.glsl", "src/shaders/frag.glsl");
+	
 	models["box"] = new Model("resources/box.obj");
 	models["cone"] = new Model("resources/cone.obj");
 	models["skull"] = new Model("resources/skull.obj");
 	models["pony"] = new Model("resources/pony/Pony_cartoon.obj");
 }
 
-void Scene::Render() {
+void MainScene::Render() {
 	glm::vec4 clearColor = { 0.5f, 0.5f, 0.5f, 1.f };
 	glClearColor(clearColor.x, clearColor.y, clearColor.z, clearColor.w);
 	glEnable(GL_DEPTH_TEST);
@@ -101,39 +87,39 @@ void Scene::Render() {
 	glfwSwapBuffers(window);
 }
 
-void Scene::OnKeyPress(int key)
+void MainScene::OnKeyPress(int key)
 {
 	if (key == GLFW_KEY_ESCAPE) {
 		glfwSetWindowShouldClose(window, true);
 	}
 }
 
-void Scene::OnKeyRelease(int key)
+void MainScene::OnKeyRelease(int key)
 {
 }
 
-void Scene::OnMouseMove(double x, double y)
+void MainScene::OnMouseMove(double x, double y)
 {
 }
 
-void Scene::OnMouseButtonPress(int button)
+void MainScene::OnMouseButtonPress(int button)
 {
 }
 
-void Scene::OnMouseButtonRelease(int button)
+void MainScene::OnMouseButtonRelease(int button)
 {
 }
 
-void Scene::OnMouseScroll(double xOffset, double yOffset)
+void MainScene::OnMouseScroll(double xOffset, double yOffset)
 {
 }
 
-void Scene::ProcessInput(float deltaTime)
+void MainScene::ProcessInput(float deltaTime)
 {
 }
 
 int main() {
-	Scene scene;
+	MainScene scene;
 
 	glfwInit();
 
@@ -164,9 +150,8 @@ int main() {
 	while (!glfwWindowShouldClose(scene.window))
 	{
 		scene.Render();
-		inputManager.ProcessInput(scene.CalculateDeltaTime());
+		inputManager.ProcessInput(Scene::CalculateDeltaTime());
 		glfwPollEvents();
-		scene.ProcessInput();
 	}
 
 	glfwTerminate();

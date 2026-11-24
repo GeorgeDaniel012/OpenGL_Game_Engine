@@ -10,7 +10,7 @@
 
 class Shader {
 public:
-	Shader(const char* vertShaderFile = nullptr, const char* fragShaderFile = nullptr, const char* geomShaderFile = nullptr);
+	Shader(const char* vertShaderFile, const char* fragShaderFile, const char* geomShaderFile = nullptr);
 	~Shader();
 
 	void Use();
