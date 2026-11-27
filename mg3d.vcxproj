@@ -145,6 +145,7 @@
     <ClCompile Include="src\utils\camera.cpp" />
     <ClCompile Include="src\utils\input_manager.cpp" />
     <ClCompile Include="src\utils\mesh.cpp" />
+    <ClCompile Include="src\utils\object.cpp" />
     <ClCompile Include="src\utils\scene.cpp" />
     <ClCompile Include="src\utils\shader.cpp" />
     <ClCompile Include="src\utils\texture_manip.cpp" />
@@ -163,6 +164,7 @@
     <ClInclude Include="src\utils\input_controller.h" />
     <ClInclude Include="src\utils\input_manager.h" />
     <ClInclude Include="src\utils\mesh.h" />
+    <ClInclude Include="src\utils\object.h" />
     <ClInclude Include="src\utils\scene.h" />
     <ClInclude Include="src\utils\shader.h" />
     <ClInclude Include="src\utils\texture_manip.h" />

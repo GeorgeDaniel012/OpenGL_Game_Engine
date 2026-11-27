@@ -6,6 +6,7 @@
 #include <imgui/imgui_impl_opengl3.h>
 #include <glm/vec4.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <pugixml/pugixml.hpp>
 #include "utils/shader.h"
 #include "utils/camera.h"
 #include "utils/input_controller.h"
@@ -138,6 +139,8 @@ void MainScene::ProcessInput(float deltaTime)
 }
 
 int main() {
+	pugi::xml_document doc;
+
 	glfwInit();
 
 	GLFWwindow* window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
