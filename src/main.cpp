@@ -25,6 +25,10 @@ public:
 
 	void Init() override;
 	void Render() override;
+private:
+	int lightCount;
+	std::vector<glm::vec3> lightPos;
+	std::vector<glm::vec3> lightColors;
 };
 
 void MainScene::Init() {
@@ -37,12 +41,24 @@ void MainScene::Init() {
 	
 	models["box"] = new Model("resources/box.obj");
 	models["cone"] = new Model("resources/cone.obj");
+	models["sphere"] = new Model("resources/sphere.obj");
 	models["skull"] = new Model("resources/skull.obj");
 	models["pony"] = new Model("resources/pony/Pony_cartoon.obj");
+
+	{
+		lightCount = 1;
+		lightPos.push_back({
+			7.0f, 5.0f, 0.0f
+		});
+		lightColors.push_back({
+			0.1f, 0.9f, 0.2f
+			//0.9f, 0.7f, 0.2f
+		});
+	}
 }
 
 void MainScene::Render() {
-	glm::vec4 clearColor = { 0.5f, 0.5f, 0.5f, 1.f };
+	glm::vec4 clearColor = { 0.1f, 0.2f, 0.3f, 1.f }; //0.9f, 0.5f, 0.2f, 1.f
 	glClearColor(clearColor.x, clearColor.y, clearColor.z, clearColor.w);
 	glEnable(GL_DEPTH_TEST);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -71,10 +87,18 @@ void MainScene::Render() {
 	shaders["shader1"]->SetUniform("viewMatrix", viewMatrix);
 	shaders["shader1"]->SetUniform("projMatrix", projMatrix);
 
+	shaders["shader1"]->SetUniform("lightPos", lightPos);
+	shaders["shader1"]->SetUniform("lightColors", lightColors);
+	shaders["shader1"]->SetUniform("lightCount", (int)lightPos.size());
+
 	//models["box"]->Draw(shaders["shader1"]);
 	//models["cone"]->Draw(shaders["shader1"]);
 	//models["skull"]->Draw(shaders["shader1"]);
 	models["pony"]->Draw(shaders["shader1"]);
+
+	modelMatrix = glm::translate(glm::mat4(1), lightPos[0]);
+	shaders["shader1"]->SetUniform("modelMatrix", modelMatrix);
+	models["sphere"]->Draw(shaders["shader1"]);
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

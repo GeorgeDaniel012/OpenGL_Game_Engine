@@ -24,6 +24,8 @@ public:
 	void SetUniform(const char* uniformName, glm::mat2 &value);
 	void SetUniform(const char* uniformName, glm::mat3 &value);
 	void SetUniform(const char* uniformName, glm::mat4 &value);
+	void SetUniform(const char* uniformName, std::vector<glm::vec3>& value);
+	void SetUniform(const char* uniformName, std::vector<glm::vec4>& value);
 
 	unsigned int programId;
 private:

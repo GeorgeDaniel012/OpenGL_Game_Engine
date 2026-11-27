@@ -147,6 +147,18 @@ void Shader::SetUniform(const char* uniformName, glm::mat4& value)
 	glUniformMatrix4fv(loc, 1, GL_FALSE, glm::value_ptr(value));
 }
 
+void Shader::SetUniform(const char* uniformName, std::vector<glm::vec3>& value)
+{
+	int loc = glGetUniformLocation(programId, uniformName);
+	glUniform3fv(loc, value.size(), glm::value_ptr(value[0]));
+}
+
+void Shader::SetUniform(const char* uniformName, std::vector<glm::vec4>& value)
+{
+	int loc = glGetUniformLocation(programId, uniformName);
+	glUniform4fv(loc, value.size(), glm::value_ptr(value[0]));
+}
+
 std::string Shader::LoadShader(const char* shaderFile)
 {
 	std::ifstream file(shaderFile);
