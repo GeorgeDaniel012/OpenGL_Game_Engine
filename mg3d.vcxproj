@@ -142,13 +142,16 @@
     <ClCompile Include="include\imgui\imgui_widgets.cpp" />
     <ClCompile Include="src\glad.c" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\utils\camera.cpp" />
-    <ClCompile Include="src\utils\input_manager.cpp" />
+    <ClCompile Include="src\scenes\mainScene.cpp" />
+    <ClCompile Include="src\scenes\xmlScene.cpp" />
     <ClCompile Include="src\utils\mesh.cpp" />
     <ClCompile Include="src\utils\object.cpp" />
-    <ClCompile Include="src\utils\scene.cpp" />
+    <ClCompile Include="src\utils\scene\camera.cpp" />
+    <ClCompile Include="src\utils\scene\input_manager.cpp" />
+    <ClCompile Include="src\utils\scene\scene.cpp" />
     <ClCompile Include="src\utils\shader.cpp" />
     <ClCompile Include="src\utils\texture_manip.cpp" />
+    <ClCompile Include="src\utils\utils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\imgui\imconfig.h" />
@@ -160,14 +163,17 @@
     <ClInclude Include="include\imgui\imstb_rectpack.h" />
     <ClInclude Include="include\imgui\imstb_textedit.h" />
     <ClInclude Include="include\imgui\imstb_truetype.h" />
-    <ClInclude Include="src\utils\camera.h" />
-    <ClInclude Include="src\utils\input_controller.h" />
-    <ClInclude Include="src\utils\input_manager.h" />
+    <ClInclude Include="src\scenes\mainScene.h" />
+    <ClInclude Include="src\scenes\xmlScene.h" />
     <ClInclude Include="src\utils\mesh.h" />
     <ClInclude Include="src\utils\object.h" />
-    <ClInclude Include="src\utils\scene.h" />
+    <ClInclude Include="src\utils\scene\camera.h" />
+    <ClInclude Include="src\utils\scene\input_controller.h" />
+    <ClInclude Include="src\utils\scene\input_manager.h" />
+    <ClInclude Include="src\utils\scene\scene.h" />
     <ClInclude Include="src\utils\shader.h" />
     <ClInclude Include="src\utils\texture_manip.h" />
+    <ClInclude Include="src\utils\utils.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\shaders\frag.glsl">

@@ -8,6 +8,7 @@
 class Camera : public InputController {
 public:
 	Camera();
+	Camera(glm::vec3 position, glm::vec3 rotation);
 
 	glm::mat4 GetViewMatrix();
 	glm::vec3 GetDirection();

@@ -15,7 +15,7 @@ Shader::Shader(const char* vertShaderFile, const char* fragShaderFile, const cha
 	unsigned int fragShader;
 	unsigned int geomShader;
 
-	if (vertShaderFile) {
+	if (vertShaderFile && strlen(vertShaderFile) != 0) {
 		std::string vertShaderSourceStr = LoadShader(vertShaderFile);
 		const char* vertShaderSource = vertShaderSourceStr.c_str();
 		vertShader = glCreateShader(GL_VERTEX_SHADER);
@@ -33,7 +33,7 @@ Shader::Shader(const char* vertShaderFile, const char* fragShaderFile, const cha
 		glAttachShader(programId, vertShader);
 	}
 
-	if (fragShaderFile) {
+	if (fragShaderFile && strlen(fragShaderFile) != 0) {
 		std::string fragShaderSourceStr = LoadShader(fragShaderFile);
 		const char* fragShaderSource = fragShaderSourceStr.c_str();
 		fragShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -51,7 +51,7 @@ Shader::Shader(const char* vertShaderFile, const char* fragShaderFile, const cha
 		glAttachShader(programId, fragShader);
 	}
 
-	if (geomShaderFile) {
+	if (geomShaderFile && strlen(geomShaderFile) != 0) {
 		std::string geomShaderSourceStr = LoadShader(geomShaderFile);
 		const char* geomShaderSource = geomShaderSourceStr.c_str();
 		geomShader = glCreateShader(GL_GEOMETRY_SHADER);
@@ -76,11 +76,11 @@ Shader::Shader(const char* vertShaderFile, const char* fragShaderFile, const cha
 		exit(-1);
 	}
 
-	if (vertShaderFile)
+	if (vertShaderFile && strlen(vertShaderFile) != 0)
 		glDeleteShader(vertShader);
-	if (fragShaderFile)
+	if (fragShaderFile && strlen(fragShaderFile) != 0)
 		glDeleteShader(fragShader);
-	if (geomShaderFile)
+	if (geomShaderFile && strlen(geomShaderFile) != 0)
 		glDeleteShader(geomShader);
 }
 

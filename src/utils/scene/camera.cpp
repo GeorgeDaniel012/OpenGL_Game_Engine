@@ -9,6 +9,12 @@ Camera::Camera()
 	SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 }
 
+Camera::Camera(glm::vec3 position, glm::vec3 rotation)
+{
+	SetPosition(position);
+	SetRotation(rotation);
+}
+
 glm::mat4 Camera::GetViewMatrix()
 {
 	return glm::lookAt(

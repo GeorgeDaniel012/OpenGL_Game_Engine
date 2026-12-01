@@ -22,6 +22,12 @@
     <Filter Include="Source Files\utils">
       <UniqueIdentifier>{09dcf3b9-6038-45ba-b3e4-2182ccc5457c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\scenes">
+      <UniqueIdentifier>{6d311e30-ea49-4a50-b228-80c4246c618e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\utils\scene">
+      <UniqueIdentifier>{146c7379-6466-4023-9fb0-b0aa0e4d6916}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="include\imgui\imgui.cpp">
@@ -51,26 +57,35 @@
     <ClCompile Include="src\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\scenes\mainScene.cpp">
+      <Filter>Source Files\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\scene\camera.cpp">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\scene\input_manager.cpp">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\scene\scene.cpp">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClCompile>
     <ClCompile Include="src\utils\mesh.cpp">
+      <Filter>Source Files\utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\object.cpp">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
     <ClCompile Include="src\utils\shader.cpp">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
-    <ClCompile Include="src\utils\camera.cpp">
-      <Filter>Source Files\utils</Filter>
-    </ClCompile>
-    <ClCompile Include="src\utils\input_manager.cpp">
-      <Filter>Source Files\utils</Filter>
-    </ClCompile>
     <ClCompile Include="src\utils\texture_manip.cpp">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
-    <ClCompile Include="src\utils\scene.cpp">
+    <ClCompile Include="src\utils\utils.cpp">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
-    <ClCompile Include="src\utils\object.cpp">
-      <Filter>Source Files\utils</Filter>
+    <ClCompile Include="src\scenes\xmlScene.cpp">
+      <Filter>Source Files\scenes</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -101,29 +116,38 @@
     <ClInclude Include="include\imgui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
+    <ClInclude Include="src\scenes\mainScene.h">
+      <Filter>Source Files\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\scene\camera.h">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\scene\input_controller.h">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\scene\input_manager.h">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\scene\scene.h">
+      <Filter>Source Files\utils\scene</Filter>
+    </ClInclude>
     <ClInclude Include="src\utils\mesh.h">
+      <Filter>Source Files\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\object.h">
       <Filter>Source Files\utils</Filter>
     </ClInclude>
     <ClInclude Include="src\utils\shader.h">
       <Filter>Source Files\utils</Filter>
     </ClInclude>
-    <ClInclude Include="src\utils\camera.h">
-      <Filter>Source Files\utils</Filter>
-    </ClInclude>
-    <ClInclude Include="src\utils\input_controller.h">
-      <Filter>Source Files\utils</Filter>
-    </ClInclude>
-    <ClInclude Include="src\utils\input_manager.h">
-      <Filter>Source Files\utils</Filter>
-    </ClInclude>
     <ClInclude Include="src\utils\texture_manip.h">
       <Filter>Source Files\utils</Filter>
     </ClInclude>
-    <ClInclude Include="src\utils\scene.h">
+    <ClInclude Include="src\utils\utils.h">
       <Filter>Source Files\utils</Filter>
     </ClInclude>
-    <ClInclude Include="src\utils\object.h">
-      <Filter>Source Files\utils</Filter>
+    <ClInclude Include="src\scenes\xmlScene.h">
+      <Filter>Source Files\scenes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
