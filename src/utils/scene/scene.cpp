@@ -115,7 +115,8 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 			}
 
 			obj = new Light(color, position, rotation, scale, shader, parent);
-			lights.push_back((Light*)obj);
+			lightPos.push_back(position);
+			lightColors.push_back(color);
 		}
 
 		parent->AddChild(obj);

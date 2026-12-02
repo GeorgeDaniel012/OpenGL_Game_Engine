@@ -29,6 +29,11 @@ void XMLScene::Render()
 		shader.second->Use();
 		shader.second->SetUniform("viewMatrix", viewMatrix);
 		shader.second->SetUniform("projMatrix", projMatrix);
+
+		shader.second->SetUniform("lightPos", lightPos);
+		shader.second->SetUniform("lightColors", lightColors);
+		// in case one vector is somehow bigger than the other
+		shader.second->SetUniform("lightCount", (int)glm::min(lightPos.size(), lightColors.size()));
 	}
 
 	sceneRoot->StartRender();
@@ -161,7 +166,7 @@ void XMLScene::Load(GLFWwindow* window)
 			models[resourceName] = new Model(modelPath);
 		}
 
-		std::cout << "Added resource" << std::endl;
+		std::cout << "Added resource!" << std::endl;
 	}
 
 	AddDescendants(sceneRoot, sceneNode.child("Objects"));

@@ -23,7 +23,7 @@ public:
 	Camera camera;
 	std::unordered_map<std::string, Model*> models;
 	std::unordered_map<std::string, Shader*> shaders;
-	std::vector<Light*> lights;
+	std::vector<glm::vec3> lightPos, lightColors;
 	Object* sceneRoot;
 private:
 	static float lastTime, deltaTime;
