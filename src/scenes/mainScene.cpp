@@ -6,7 +6,7 @@
 
 void MainScene::Init() {
 	camera.SetPosition(glm::vec3(10.0f, 5.0f, 0.0f));
-	camera.SetRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+	camera.SetRotation(glm::vec3(0.0f, 180.0f, 0.0f));
 	glViewport(0, 0, 800, 600);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -60,9 +60,9 @@ void MainScene::Render() {
 	shaders["shader1"]->SetUniform("viewMatrix", viewMatrix);
 	shaders["shader1"]->SetUniform("projMatrix", projMatrix);
 
-	shaders["shader1"]->SetUniform("lightPos", lightPos);
-	shaders["shader1"]->SetUniform("lightColors", lightColors);
-	shaders["shader1"]->SetUniform("lightCount", (int)lightPos.size());
+	//shaders["shader1"]->SetUniform("lightPos", lightPos);
+	//shaders["shader1"]->SetUniform("lightColors", lightColors);
+	//shaders["shader1"]->SetUniform("lightCount", (int)lightPos.size());
 
 	//models["box"]->Draw(shaders["shader1"]);
 	//models["cone"]->Draw(shaders["shader1"]);

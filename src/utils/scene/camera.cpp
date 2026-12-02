@@ -73,6 +73,12 @@ void Camera::OnKeyRelease(int key)
 
 void Camera::OnMouseMove(double x, double y)
 {
+	if (firstMouse) {
+		lastX = x;
+		lastY = y;
+		firstMouse = false;
+	}
+
 	float deltaX = x - lastX;
 	float deltaY = y - lastY;
 	lastX = x;

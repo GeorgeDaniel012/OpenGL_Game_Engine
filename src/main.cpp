@@ -44,7 +44,8 @@ int main() {
 	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init();
 
-	MainScene scene;
+	//MainScene scene;
+	XMLScene scene("resources/scenes/scene1.xml");
 	scene.Load(window);
 	scene.Unload();
 

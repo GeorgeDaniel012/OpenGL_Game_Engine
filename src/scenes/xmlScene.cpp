@@ -1,13 +1,42 @@
-#include "xmlScene.h"
 #include <iostream>
+#include <imgui/imgui.h>
+#include <imgui/imgui_impl_opengl3.h>
+#include <imgui/imgui_impl_glfw.h>
+#include <glm/gtc/matrix_transform.hpp>
+#include "xmlScene.h"
 #include "../utils/utils.h"
 
 void XMLScene::Init()
 {
+	glViewport(0, 0, 800, 600);
+	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 }
 
 void XMLScene::Render()
 {
+	glClearColor(clearColor.x, clearColor.y, clearColor.z, 1.f);
+	glEnable(GL_DEPTH_TEST);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+	ImGui_ImplOpenGL3_NewFrame();
+	ImGui_ImplGlfw_NewFrame();
+	ImGui::NewFrame();
+
+	glm::mat4 viewMatrix = camera.GetViewMatrix();
+	glm::mat4 projMatrix = glm::perspective(glm::radians(45.f), 800.f / 600.f, 0.1f, 100.f);
+
+	for (auto &shader : shaders) {
+		shader.second->Use();
+		shader.second->SetUniform("viewMatrix", viewMatrix);
+		shader.second->SetUniform("projMatrix", projMatrix);
+	}
+
+	sceneRoot->StartRender();
+
+	ImGui::Render();
+	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+	glfwSwapBuffers(window);
 }
 
 void XMLScene::OnKeyPress(int key)
@@ -43,8 +72,6 @@ void XMLScene::ProcessInput(float deltaTime)
 
 void XMLScene::Load(GLFWwindow* window)
 {
-	Scene::Load(window);
-
 	pugi::xml_document doc;
 
 	if (!doc.load_file(xmlPath, pugi::encoding_utf8)) {
@@ -55,7 +82,7 @@ void XMLScene::Load(GLFWwindow* window)
 	{
 		const char* sceneName = sceneNode.attribute("name").value();
 
-		std::string clearColorStr = sceneNode.attribute("color").value();
+		std::string clearColorStr = sceneNode.attribute("clear-color").value();
 		std::vector<std::string> clearColors = splitString(clearColorStr, ' ');
 		if (clearColors.size() == 3) {
 			clearColor = {
@@ -118,8 +145,6 @@ void XMLScene::Load(GLFWwindow* window)
 
 	sceneRoot = new SceneRoot();
 
-	AddDescendants(sceneRoot, sceneNode.child("Objects"));
-
 	for (auto resource : sceneNode.child("Resources").children()) {
 		const char* resourceName = resource.attribute("name").value();
 
@@ -138,4 +163,8 @@ void XMLScene::Load(GLFWwindow* window)
 
 		std::cout << "Added resource" << std::endl;
 	}
+
+	AddDescendants(sceneRoot, sceneNode.child("Objects"));
+
+	Scene::Load(window);
 }

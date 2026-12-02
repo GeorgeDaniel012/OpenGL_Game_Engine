@@ -22,6 +22,7 @@ public:
 
 	void AddChild(Object* obj);
 	void RemoveChild(Object* obj);
+	void StartRender();
 
 	virtual void Draw() = 0;
 };

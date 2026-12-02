@@ -41,7 +41,7 @@ void Scene::Unload()
 
 void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 {
-	for (auto child : node.children()) {
+	for (auto &child : node.children()) {
 		Object* obj = nullptr;
 
 		std::string positionStr = child.attribute("position").value();
@@ -74,7 +74,7 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 			std::cout << "Invalid rotation for object" << std::endl;
 		}
 
-		std::string scaleStr = child.attribute("position").value();
+		std::string scaleStr = child.attribute("scale").value();
 		std::vector<std::string> scales = splitString(scaleStr, ' ');
 		glm::vec3 scale;
 		if (scales.size() == 3) {
@@ -115,6 +115,7 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 			}
 
 			obj = new Light(color, position, rotation, scale, shader, parent);
+			lights.push_back((Light*)obj);
 		}
 
 		parent->AddChild(obj);
