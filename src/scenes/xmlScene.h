@@ -19,4 +19,6 @@ public:
 	void Load(GLFWwindow* window);
 private:
 	const char* xmlPath;
+	const char* sceneName;
+	glm::vec3 clearColor;
 };

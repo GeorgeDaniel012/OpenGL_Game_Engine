@@ -89,11 +89,14 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 			std::cout << "Invalid scale for object" << std::endl;
 		}
 
+		const char* shaderName = child.attribute("shader").value();
+		Shader* shader = shaders[shaderName];
+
 		if (strcmp(child.name(), "ModelObject") == 0) {
 			std::string modelName = child.attribute("name").value();
 			Model* model = models[modelName];
 
-			obj = new ModelObject(model, position, rotation, scale, parent);
+			obj = new ModelObject(model, position, rotation, scale, shader, parent);
 		}
 		else if (strcmp(child.name(), "Light") == 0) {
 			std::string colorStr = child.attribute("color").value();
@@ -111,7 +114,7 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 				std::cout << "Invalid color for light" << std::endl;
 			}
 
-			obj = new Light(color, position, rotation, scale, parent);
+			obj = new Light(color, position, rotation, scale, shader, parent);
 		}
 
 		parent->AddChild(obj);

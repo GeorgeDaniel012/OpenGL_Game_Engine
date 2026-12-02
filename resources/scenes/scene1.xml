@@ -7,9 +7,9 @@
 	</Resources>
 	<Camera position="10 5 0" rotation="0 0 0"/>
 	<Objects>
-		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01"/>
-		<Light color="0.8 0.6 0.2" position="7 5 0" rotation="0 0 0" scale="1 1 1">
-			<ModelObject name="sphere" position="0 0 0" rotation="0 0 0" scale="1 1 1"/>
+		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
+		<Light color="0.8 0.6 0.2" position="7 5 0" rotation="0 0 0" scale="1 1 1" shader="shader1">
+			<ModelObject name="sphere" position="0 0 0" rotation="0 0 0" scale="1 1 1" shader="shader1"/>
 		</Light>
 	</Objects>
 </Scene>

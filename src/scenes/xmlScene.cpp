@@ -12,6 +12,9 @@ void XMLScene::Render()
 
 void XMLScene::OnKeyPress(int key)
 {
+	if (key == GLFW_KEY_ESCAPE) {
+		glfwSetWindowShouldClose(window, true);
+	}
 }
 
 void XMLScene::OnKeyRelease(int key)
@@ -48,19 +51,38 @@ void XMLScene::Load(GLFWwindow* window)
 		std::cout << "Failed to open scene" << std::endl;
 	}
 
-	pugi::xml_node windowProperties = doc.child("Scene").child("Window");
-	if (windowProperties) {
-		const char* windowName = windowProperties.attribute("name").value();
-		int windowWidth = windowProperties.attribute("width").as_int();
-		int windowHeight = windowProperties.attribute("height").as_int();
+	pugi::xml_node sceneNode = doc.child("Scene");
+	{
+		const char* sceneName = sceneNode.attribute("name").value();
+
+		std::string clearColorStr = sceneNode.attribute("color").value();
+		std::vector<std::string> clearColors = splitString(clearColorStr, ' ');
+		if (clearColors.size() == 3) {
+			clearColor = {
+				strtod(clearColors[0].c_str(), nullptr),
+				strtod(clearColors[1].c_str(), nullptr),
+				strtod(clearColors[2].c_str(), nullptr)
+			};
+		}
+		else {
+			clearColor = { 1, 1, 1 };
+			std::cout << "Invalid clear color" << std::endl;
+		}
+	}
+
+	pugi::xml_node windowNode = sceneNode.child("Window");
+	if (windowNode) {
+		const char* windowName = windowNode.attribute("name").value();
+		int windowWidth = windowNode.attribute("width").as_int();
+		int windowHeight = windowNode.attribute("height").as_int();
 
 		glfwSetWindowTitle(window, windowName);
 		glfwSetWindowSize(window, windowWidth, windowHeight);
 	}
 
-	pugi::xml_node cameraProperties = doc.child("Scene").child("Camera");
-	if (cameraProperties) {
-		std::string positionStr = cameraProperties.attribute("position").value();
+	pugi::xml_node cameraNode = sceneNode.child("Camera");
+	if (cameraNode) {
+		std::string positionStr = cameraNode.attribute("position").value();
 		std::vector<std::string> coords = splitString(positionStr, ' ');
 		glm::vec3 position;
 		if (coords.size() == 3) {
@@ -75,7 +97,7 @@ void XMLScene::Load(GLFWwindow* window)
 			std::cout << "Invalid position for camera" << std::endl;
 		}
 
-		std::string rotationStr = cameraProperties.attribute("rotation").value();
+		std::string rotationStr = cameraNode.attribute("rotation").value();
 		std::vector<std::string> rotations = splitString(rotationStr, ' ');
 		glm::vec3 rotation;
 		if (rotations.size() == 3) {
@@ -89,13 +111,16 @@ void XMLScene::Load(GLFWwindow* window)
 			rotation = { 1, 1, 1 };
 			std::cout << "Invalid rotation for camera" << std::endl;
 		}
+
+		camera.SetPosition(position);
+		camera.SetRotation(rotation);
 	}
 
 	sceneRoot = new SceneRoot();
 
-	AddDescendants(sceneRoot, doc.child("Scene").child("Objects"));
+	AddDescendants(sceneRoot, sceneNode.child("Objects"));
 
-	for (auto resource : doc.child("Scene").child("Resources").children()) {
+	for (auto resource : sceneNode.child("Resources").children()) {
 		const char* resourceName = resource.attribute("name").value();
 
 		if (strcmp(resource.name(), "Shader") == 0) {

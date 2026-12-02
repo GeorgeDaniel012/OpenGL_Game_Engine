@@ -9,8 +9,8 @@ public:
 	{
 	}
 
-	Object(glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Object* parent = nullptr) : 
-		position(position), rotation(rotation), scale(scale), parent(parent)
+	Object(glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Shader* shader, Object* parent = nullptr) : 
+		position(position), rotation(rotation), scale(scale), shader(shader), parent(parent)
 	{
 	}
 
@@ -33,8 +33,8 @@ public:
 
 class ModelObject : public Object {
 public:
-	ModelObject(Model* model, glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Object* parent = nullptr) :
-		Object(position, rotation, scale, parent), model(model)
+	ModelObject(Model* model, glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Shader* shader, Object* parent = nullptr) :
+		Object(position, rotation, scale, shader, parent), model(model)
 	{
 	}
 
@@ -45,8 +45,8 @@ public:
 
 class Light : public Object {
 public:
-	Light(glm::vec3 color, glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Object* parent = nullptr) :
-		Object(position, rotation, scale, parent), color(color)
+	Light(glm::vec3 color, glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Shader* shader, Object* parent = nullptr) :
+		Object(position, rotation, scale, shader, parent), color(color)
 	{
 	}
 
