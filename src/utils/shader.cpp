@@ -149,6 +149,8 @@ void Shader::SetUniform(const char* uniformName, glm::mat4& value)
 
 void Shader::SetUniform(const char* uniformName, std::vector<glm::vec3>& value)
 {
+	if (value.empty()) return;
+
 	int loc = glGetUniformLocation(programId, uniformName);
 	glUniform3fv(loc, value.size(), glm::value_ptr(value[0]));
 }

@@ -28,6 +28,9 @@
     <Filter Include="Source Files\utils\scene">
       <UniqueIdentifier>{146c7379-6466-4023-9fb0-b0aa0e4d6916}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\scenes">
+      <UniqueIdentifier>{32476683-f6eb-4404-aef7-456c218f2c14}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="include\imgui\imgui.cpp">
@@ -157,5 +160,10 @@
     <None Include="src\shaders\frag.glsl">
       <Filter>Source Files\shaders</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="resources\scenes\scene1.xml">
+      <Filter>Resource Files\scenes</Filter>
+    </Xml>
   </ItemGroup>
 </Project>

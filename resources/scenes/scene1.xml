@@ -4,12 +4,22 @@
 		<Shader vert-path="src/shaders/vert.glsl" frag-path="src/shaders/frag.glsl" name="shader1"/>
 		<Model path="resources/models/pony/Pony_cartoon.obj" name="pony"/>
 		<Model path="resources/models/sphere.obj" name="sphere"/>
+		<Model path="resources/models/box.obj" name="box"/>
 	</Resources>
 	<Camera position="10 5 0" rotation="0 180 0"/>
 	<Objects>
 		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
+		<ModelObject name="pony" position="-10 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
+		<ModelObject name="pony" position="-20 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
+		
 		<Light color="0.8 0.6 0.2" position="-7 5 0" rotation="0 0 0" scale="1 1 1" shader="shader1">
 			<ModelObject name="sphere" position="0 0 0" rotation="0 0 0" scale="1 1 1" shader="shader1"/>
 		</Light>
+
+		<ModelObject name="box" position="-10 0 -10" rotation="0 0 0" scale="1 1 1" shader="shader1">
+			<ModelObject name="box" position="-5 0 -5" rotation="30 0 60" scale="0.5 0.5 0.5" shader="shader1">
+				<ModelObject name="box" position="-2.5 0 -2.5" rotation="0 45 0" scale="0.5 0.5 0.5" shader="shader1"/>
+			</ModelObject>
+		</ModelObject>
 	</Objects>
 </Scene>

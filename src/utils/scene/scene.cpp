@@ -59,7 +59,7 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 			std::cout << "Invalid position for object" << std::endl;
 		}
 
-		std::string rotationStr = child.attribute("position").value();
+		std::string rotationStr = child.attribute("rotation").value();
 		std::vector<std::string> rotations = splitString(rotationStr, ' ');
 		glm::vec3 rotation;
 		if (rotations.size() == 3) {
