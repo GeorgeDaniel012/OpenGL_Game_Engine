@@ -36,7 +36,7 @@ void XMLScene::Render()
 		shader.second->SetUniform("lightCount", (int)glm::min(lightPos.size(), lightColors.size()));
 	}
 
-	sceneRoot->StartRender();
+	sceneRoot->Update();
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

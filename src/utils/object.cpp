@@ -2,6 +2,15 @@
 #include "object.h"
 #include <iostream>
 
+Object::Object(Object* parent)
+{
+	this->parent = parent;
+	position = glm::vec3(0);
+	rotation = glm::vec3(0);
+	scale = glm::vec3(1);
+	shader = nullptr;
+}
+
 void Object::AddChild(Object* obj)
 {
 	children.push_back(obj);
@@ -14,16 +23,30 @@ void Object::RemoveChild(Object* obj)
 	);
 }
 
-void Object::StartRender()
+void Object::Update()
 {
+	ComputeModelMatrix();
 	this->Draw();
 
 	for (auto &child : children) {
-		child->StartRender();
+		child->Update();
 	}
 }
 
-void ModelObject::Draw()
+void Object::ComputeModelMatrix()
+{
+	if (parent)
+		modelMatrix = parent->GetModelMatrix() * GetLocalModelMatrix();
+	else
+		modelMatrix = GetLocalModelMatrix();
+}
+
+glm::mat4 Object::GetModelMatrix()
+{
+	return modelMatrix;
+}
+
+glm::mat4 Object::GetLocalModelMatrix()
 {
 	glm::mat4 modelMatrix = glm::mat4(1);
 	modelMatrix = glm::translate(modelMatrix, position);
@@ -32,6 +55,11 @@ void ModelObject::Draw()
 	modelMatrix = glm::rotate(modelMatrix, rotation.z, glm::vec3(0, 0, 1));
 	modelMatrix = glm::scale(modelMatrix, scale);
 
+	return modelMatrix;
+}
+
+void ModelObject::Draw()
+{
 	shader->Use();
 	shader->SetUniform("modelMatrix", modelMatrix);
 

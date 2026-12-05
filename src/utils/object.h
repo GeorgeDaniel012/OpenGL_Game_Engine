@@ -2,12 +2,11 @@
 
 #include <glm/vec3.hpp>
 #include "mesh.h"
+#include <iostream>
 
 class Object {
 public:
-	Object(Object* parent = nullptr) : parent(parent)
-	{
-	}
+	Object(Object* parent = nullptr);
 
 	Object(glm::vec3 position, glm::vec3 rotation, glm::vec3 scale, Shader* shader, Object* parent = nullptr) : 
 		position(position), rotation(rotation), scale(scale), shader(shader), parent(parent)
@@ -22,13 +21,23 @@ public:
 
 	void AddChild(Object* obj);
 	void RemoveChild(Object* obj);
-	void StartRender();
+
+	void Update();
+	void ComputeModelMatrix();
+	glm::mat4 GetModelMatrix();
+	glm::mat4 GetLocalModelMatrix();
 
 	virtual void Draw() = 0;
+protected:
+	glm::mat4 modelMatrix = glm::mat4(1);
 };
 
 class SceneRoot : public Object {
 public:
+	SceneRoot() : Object()
+	{
+	}
+
 	void Draw() override {}
 };
 
