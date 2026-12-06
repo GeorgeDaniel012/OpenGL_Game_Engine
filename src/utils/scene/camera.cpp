@@ -2,6 +2,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "camera.h"
 #include "input_manager.h"
+#include <imgui/imgui.h>
 
 Camera::Camera(GLFWwindow* window)
 {
@@ -104,6 +105,8 @@ void Camera::OnMouseMove(double x, double y)
 
 void Camera::OnMouseButtonPress(int button)
 {
+	if (ImGui::GetIO().WantCaptureMouse) return;
+
 	if (button == GLFW_MOUSE_BUTTON_2) {
 		canBeRotated = true;
 		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -125,6 +128,8 @@ void Camera::OnMouseScroll(double xOffset, double yOffset)
 
 void Camera::ProcessInput(float deltaTime)
 {
+	if (ImGui::GetIO().WantCaptureKeyboard) return;
+
 	float currSpeed = speed * deltaTime;
 
 	if (InputManager::instance->KeyHeld(GLFW_KEY_W))

@@ -180,7 +180,19 @@ void XMLScene::Load(GLFWwindow* window)
 	for (auto guiWindowNode : sceneNode.child("GUI").children("GUIWindow")) {
 		const char* guiWindowName = guiWindowNode.attribute("name").value();
 
-		GUIWindow* guiWindow = new GUIWindow(std::string(guiWindowName));
+		const char* xPosStr = guiWindowNode.attribute("xPos").value();
+		float xPos = strtof(xPosStr, nullptr);
+
+		const char* yPosStr = guiWindowNode.attribute("yPos").value();
+		float yPos = strtof(yPosStr, nullptr);
+		
+		const char* widthStr = guiWindowNode.attribute("width").value();
+		float width = strtof(widthStr, nullptr);
+		
+		const char* heightStr = guiWindowNode.attribute("height").value();
+		float height = strtof(heightStr, nullptr);
+
+		GUIWindow* guiWindow = new GUIWindow(std::string(guiWindowName), xPos, yPos, width, height);
 		guiWindow->AddDescendants(guiWindowNode);
 
 		guiWindows.push_back(guiWindow);

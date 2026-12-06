@@ -112,9 +112,24 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 	}
 }
 
+void GUIWindow::SetPosition(float xPos, float yPos)
+{
+	this->xPos = xPos;
+	this->yPos = yPos;
+}
+
+void GUIWindow::SetSize(float width, float height)
+{
+	this->width = width;
+	this->height = height;
+}
+
 void GUIWindow::Render()
 {
-	ImGui::Begin(name.c_str());
+	ImGui::SetNextWindowSize(ImVec2(width, height));
+	ImGui::SetNextWindowPos(ImVec2(xPos, yPos));
+	ImGui::Begin(name.c_str(), 0,
+		ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
 	for (auto &child : children) {
 		child->Render();
 	}

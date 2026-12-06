@@ -23,7 +23,7 @@
 		</ModelObject>
 	</Objects>
 	<GUI>
-		<GUIWindow name="Example">
+		<GUIWindow name="Example" xPos="100" yPos="100" width="300" height="300">
 			<Text>Text example here!</Text>
 			<CollapsingHeader name="Config">
 				<SeparatorText text="Inputs"/>
@@ -39,7 +39,7 @@
 			<Button text="Button" onClick=""/>
 		</GUIWindow>
 
-		<GUIWindow name="Example 2">
+		<GUIWindow name="Example 2" xPos="400" yPos="100" width="200" height="100">
 			<Text>Some other example text!</Text>
 			<Button text="Button" onClick=""/>
 		</GUIWindow>

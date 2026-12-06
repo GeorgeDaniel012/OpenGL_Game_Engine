@@ -36,13 +36,18 @@ protected:
 
 class GUIWindow : public BlockUIElement {
 public:
-	GUIWindow(std::string name) : name(name)
+	GUIWindow(std::string name, float xPos, float yPos, float width, float height) :
+		name(name), xPos(xPos), yPos(yPos), width(width), height(height)
 	{
 	}
+
+	void SetPosition(float xPos, float yPos);
+	void SetSize(float width, float height);
 
 	void Render() override;
 private:
 	std::string name;
+	float xPos, yPos, width, height;
 };
 
 class CollapsingHeader : public BlockUIElement {
