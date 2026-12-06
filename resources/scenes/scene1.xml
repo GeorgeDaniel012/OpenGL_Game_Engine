@@ -22,4 +22,25 @@
 			</ModelObject>
 		</ModelObject>
 	</Objects>
+	<GUI>
+		<GUIWindow name="Example">
+			<Text>Text example here!</Text>
+			<CollapsingHeader name="Config">
+				<SeparatorText text="Inputs"/>
+				<InputText text="String input" type="string" value="configStr" defaultValue="hello!!!"/>
+				<InputText text="Int input" type="int" value="configInt" defaultValue="12"/>
+				<Checkbox text="Checkbox" value="configCheck" defaultValue="true"/>
+				<SeparatorText text="Radio Buttons"/>
+				<RadioButton text="Option 1" value="val1" isDefault="true" sameLine="true"/>
+				<RadioButton text="Option 2" value="val2" sameLine="true"/>
+				<RadioButton text="Option 3" value="val3"/>
+			</CollapsingHeader>
+			<Button text="Button" onClick=""/>
+		</GUIWindow>
+
+		<GUIWindow name="Example 2">
+			<Text>Some other example text!</Text>
+			<Button text="Button" onClick=""/>
+		</GUIWindow>
+	</GUI>
 </Scene>

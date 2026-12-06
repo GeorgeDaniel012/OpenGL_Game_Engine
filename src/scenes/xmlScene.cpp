@@ -38,7 +38,9 @@ void XMLScene::Render()
 
 	sceneRoot->Update();
 
-	ImGui::ShowDemoWindow();
+	for (auto& guiWindow : guiWindows) {
+		guiWindow->Render();
+	}
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -152,18 +154,18 @@ void XMLScene::Load(GLFWwindow* window)
 
 	sceneRoot = new SceneRoot();
 
-	for (auto resource : sceneNode.child("Resources").children()) {
-		const char* resourceName = resource.attribute("name").value();
+	for (auto resourceNode : sceneNode.child("Resources").children()) {
+		const char* resourceName = resourceNode.attribute("name").value();
 
-		if (strcmp(resource.name(), "Shader") == 0) {
-			const char* vertPath = resource.attribute("vert-path").value();
-			const char* fragPath = resource.attribute("frag-path").value();
-			const char* geomPath = resource.attribute("geom-path").value();
+		if (strcmp(resourceNode.name(), "Shader") == 0) {
+			const char* vertPath = resourceNode.attribute("vert-path").value();
+			const char* fragPath = resourceNode.attribute("frag-path").value();
+			const char* geomPath = resourceNode.attribute("geom-path").value();
 
 			shaders[resourceName] = new Shader(vertPath, fragPath, geomPath);
 		}
 		else {
-			const char* modelPath = resource.attribute("path").value();
+			const char* modelPath = resourceNode.attribute("path").value();
 
 			models[resourceName] = new Model(modelPath);
 		}
@@ -172,6 +174,15 @@ void XMLScene::Load(GLFWwindow* window)
 	}
 
 	AddDescendants(sceneRoot, sceneNode.child("Objects"));
+
+	for (auto guiWindowNode : sceneNode.child("GUI").children("GUIWindow")) {
+		const char* guiWindowName = guiWindowNode.attribute("name").value();
+
+		GUIWindow* guiWindow = new GUIWindow(std::string(guiWindowName));
+		guiWindow->AddDescendants(guiWindowNode);
+
+		guiWindows.push_back(guiWindow);
+	}
 
 	Scene::Load(window);
 }

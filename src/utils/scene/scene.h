@@ -7,6 +7,7 @@
 #include "../mesh.h"
 #include "../object.h"
 #include <pugixml/pugixml.hpp>
+#include "../ui/uiElement.h"
 
 class Scene : public InputController {
 public:
@@ -29,6 +30,7 @@ public:
 	std::unordered_map<std::string, Shader*> shaders;
 	std::vector<glm::vec3> lightPos, lightColors;
 	Object* sceneRoot;
+	std::vector<GUIWindow*> guiWindows;
 private:
 	static float lastTime, deltaTime;
 };

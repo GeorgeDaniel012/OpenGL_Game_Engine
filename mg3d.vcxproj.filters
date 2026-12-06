@@ -31,6 +31,9 @@
     <Filter Include="Resource Files\scenes">
       <UniqueIdentifier>{32476683-f6eb-4404-aef7-456c218f2c14}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\utils\ui">
+      <UniqueIdentifier>{5eb9c7d2-ffbf-4744-ac72-d7a248c2a757}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="include\imgui\imgui.cpp">
@@ -89,6 +92,9 @@
     </ClCompile>
     <ClCompile Include="src\scenes\xmlScene.cpp">
       <Filter>Source Files\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\ui\uiElement.cpp">
+      <Filter>Source Files\utils\ui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -151,6 +157,9 @@
     </ClInclude>
     <ClInclude Include="src\scenes\xmlScene.h">
       <Filter>Source Files\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\ui\uiElement.h">
+      <Filter>Source Files\utils\ui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
