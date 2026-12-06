@@ -96,6 +96,9 @@
     <ClCompile Include="src\utils\ui\uiElement.cpp">
       <Filter>Source Files\utils\ui</Filter>
     </ClCompile>
+    <ClCompile Include="include\imgui\imgui_stdlib.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\imgui\imconfig.h">
@@ -160,6 +163,9 @@
     </ClInclude>
     <ClInclude Include="src\utils\ui\uiElement.h">
       <Filter>Source Files\utils\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\imgui\imgui_stdlib.h">
+      <Filter>ImGui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

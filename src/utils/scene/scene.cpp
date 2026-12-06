@@ -8,6 +8,7 @@
 
 float Scene::lastTime = 0;
 float Scene::deltaTime = 0;
+Scene* Scene::activeScene = nullptr;
 
 float Scene::CalculateDeltaTime()
 {
@@ -19,6 +20,7 @@ float Scene::CalculateDeltaTime()
 
 void Scene::Load(GLFWwindow* window)
 {
+	activeScene = this;
 	this->window = window;
 	camera.SetWindow(window);
 	InputManager::instance->AddController(this);
@@ -35,6 +37,7 @@ void Scene::Load(GLFWwindow* window)
 
 void Scene::Unload()
 {
+	activeScene = nullptr;
 	this->window = nullptr;
 	InputManager::instance->RemoveController(&this->camera);
 	InputManager::instance->RemoveController(this);
@@ -124,4 +127,24 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 		std::cout << "Added object!" << std::endl;
 		AddDescendants(obj, child);
 	}
+}
+
+void Scene::SetInt(std::string var, int value)
+{
+	variablesInt[var] = value;
+}
+
+void Scene::SetFloat(std::string var, float value)
+{
+	variablesFloat[var] = value;
+}
+
+void Scene::SetString(std::string var, std::string value)
+{
+	variablesString[var] = value;
+}
+
+void Scene::SetBool(std::string var, bool value)
+{
+	variablesBool[var] = value;
 }

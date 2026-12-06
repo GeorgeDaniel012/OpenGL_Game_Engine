@@ -27,13 +27,14 @@
 			<Text>Text example here!</Text>
 			<CollapsingHeader name="Config">
 				<SeparatorText text="Inputs"/>
-				<InputText text="String input" type="string" value="configStr" defaultValue="hello!!!"/>
-				<InputText text="Int input" type="int" value="configInt" defaultValue="12"/>
-				<Checkbox text="Checkbox" value="configCheck" defaultValue="true"/>
+				<Input text="String input" type="string" value="configStr" defaultValue="hello!!!"/>
+				<Input text="Int input" type="int" value="configInt" defaultValue="12"/>
+				<Input text="Float input" type="float" value="configFloat" defaultValue="126.5"/>
+				<Checkbox text="Checkbox" value="configCheck" defaultValue="1"/>
 				<SeparatorText text="Radio Buttons"/>
-				<RadioButton text="Option 1" value="val1" isDefault="true" sameLine="true"/>
-				<RadioButton text="Option 2" value="val2" sameLine="true"/>
-				<RadioButton text="Option 3" value="val3"/>
+				<Radio text="Option 1" value="radioVal" setTo="0" isDefault="true" sameLine="true"/>
+				<Radio text="Option 2" value="radioVal" setTo="1" sameLine="true"/>
+				<Radio text="Option 3" value="radioVal" setTo="2"/>
 			</CollapsingHeader>
 			<Button text="Button" onClick=""/>
 		</GUIWindow>

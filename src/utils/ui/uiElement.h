@@ -1,10 +1,23 @@
+#pragma once
+
 #include <vector>
 #include <string>
 #include <pugixml/pugixml.hpp>
 
+enum InputType {
+	INPUT_STRING,
+	INPUT_INT,
+	INPUT_FLOAT,
+	INPUT_BOOL
+};
+
 class UIElement {
 public:
 	virtual void Render() = 0;
+};
+
+class InlineUIElement : public UIElement {
+
 };
 
 class BlockUIElement : public UIElement {
@@ -38,10 +51,6 @@ private:
 	std::string name;
 };
 
-class InlineUIElement : public UIElement {
-
-};
-
 class Text : public InlineUIElement {
 public:
 	Text(std::string text) : text(text)
@@ -62,4 +71,38 @@ public:
 	void Render() override;
 private:
 	std::string text;
+};
+
+class Input : public InlineUIElement {
+public:
+	Input(std::string text, InputType type, std::string value) :
+		text(text), type(type), value(value)
+	{
+	}
+
+	void Render() override;
+protected:
+	std::string text, value;
+	InputType type;
+};
+
+class Checkbox : public Input {
+public:
+	Checkbox(std::string text, std::string value) : Input(text, (InputType)INPUT_BOOL, value)
+	{
+	}
+
+	void Render() override;
+};
+
+class Radio : public InlineUIElement {
+public:
+	Radio(std::string text, std::string value, int setTo) : text(text), value(value), setTo(setTo)
+	{
+	}
+
+	void Render() override;
+private:
+	std::string text, value;
+	int setTo;
 };

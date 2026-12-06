@@ -81,6 +81,8 @@ void XMLScene::ProcessInput(float deltaTime)
 
 void XMLScene::Load(GLFWwindow* window)
 {
+	activeScene = this;
+
 	pugi::xml_document doc;
 
 	if (!doc.load_file(xmlPath, pugi::encoding_utf8)) {
