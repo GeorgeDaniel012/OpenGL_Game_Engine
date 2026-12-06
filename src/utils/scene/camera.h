@@ -7,14 +7,18 @@
 
 class Camera : public InputController {
 public:
-	Camera();
-	Camera(glm::vec3 position, glm::vec3 rotation);
+	Camera()
+	{
+	}
+	Camera(GLFWwindow* window);
+	Camera(GLFWwindow* window, glm::vec3 position, glm::vec3 rotation);
 
 	glm::mat4 GetViewMatrix();
 	glm::vec3 GetDirection();
 	void SetPosition(glm::vec3 position);
 	void SetRotation(glm::vec3 rotation);
 	void SetSpeed(float speed);
+	void SetWindow(GLFWwindow*& window);
 	
 	void OnKeyPress(int key) override;
 	void OnKeyRelease(int key) override;
@@ -23,10 +27,12 @@ public:
 	void OnMouseButtonRelease(int button) override;
 	void OnMouseScroll(double xOffset, double yOffset) override;
 	void ProcessInput(float deltaTime) override;
+
+	GLFWwindow* window;
 private:
 	glm::vec3 position, rotation;
 	float speed = 10.f;
 	float lastX = 0.5f, lastY = 0.5f;
 	float sensitivity = 0.1f;
-	bool firstMouse = true;
+	bool firstMouse = true, canBeRotated = false;
 };

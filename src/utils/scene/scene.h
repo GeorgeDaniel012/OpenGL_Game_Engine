@@ -10,6 +10,10 @@
 
 class Scene : public InputController {
 public:
+	Scene()
+	{
+	}
+
 	static float CalculateDeltaTime();
 
 	void Load(GLFWwindow* window);

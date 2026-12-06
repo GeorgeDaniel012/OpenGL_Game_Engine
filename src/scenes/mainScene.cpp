@@ -8,7 +8,7 @@ void MainScene::Init() {
 	camera.SetPosition(glm::vec3(10.0f, 5.0f, 0.0f));
 	camera.SetRotation(glm::vec3(0.0f, 180.0f, 0.0f));
 	glViewport(0, 0, 800, 600);
-	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	//glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
 	shaders["shader1"] = new Shader("src/shaders/vert.glsl", "src/shaders/frag.glsl");
 

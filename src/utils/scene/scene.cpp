@@ -20,6 +20,7 @@ float Scene::CalculateDeltaTime()
 void Scene::Load(GLFWwindow* window)
 {
 	this->window = window;
+	camera.SetWindow(window);
 	InputManager::instance->AddController(this);
 	InputManager::instance->AddController(&this->camera);
 	Init();

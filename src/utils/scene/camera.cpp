@@ -3,14 +3,16 @@
 #include "camera.h"
 #include "input_manager.h"
 
-Camera::Camera()
+Camera::Camera(GLFWwindow* window)
 {
+	this->window = window;
 	SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
 	SetRotation(glm::vec3(0.0f, 0.0f, -90.0f));
 }
 
-Camera::Camera(glm::vec3 position, glm::vec3 rotation)
+Camera::Camera(GLFWwindow* window, glm::vec3 position, glm::vec3 rotation)
 {
+	this->window = window;
 	SetPosition(position);
 	SetRotation(rotation);
 }
@@ -49,6 +51,11 @@ void Camera::SetSpeed(float speed)
 	this->speed = speed;
 }
 
+void Camera::SetWindow(GLFWwindow*& window)
+{
+	this->window = window;
+}
+
 void Camera::OnKeyPress(int key)
 {
 	//float currSpeed = speed * 0.016f;//deltaTime;
@@ -73,6 +80,8 @@ void Camera::OnKeyRelease(int key)
 
 void Camera::OnMouseMove(double x, double y)
 {
+	if (!canBeRotated) return;
+
 	if (firstMouse) {
 		lastX = x;
 		lastY = y;
@@ -95,10 +104,19 @@ void Camera::OnMouseMove(double x, double y)
 
 void Camera::OnMouseButtonPress(int button)
 {
+	if (button == GLFW_MOUSE_BUTTON_2) {
+		canBeRotated = true;
+		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	}
 }
 
 void Camera::OnMouseButtonRelease(int button)
 {
+	if (button == GLFW_MOUSE_BUTTON_2) {
+		canBeRotated = false;
+		firstMouse = true;
+		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+	}
 }
 
 void Camera::OnMouseScroll(double xOffset, double yOffset)

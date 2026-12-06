@@ -9,7 +9,7 @@
 void XMLScene::Init()
 {
 	glViewport(0, 0, 800, 600);
-	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	//glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 }
 
 void XMLScene::Render()
@@ -37,6 +37,8 @@ void XMLScene::Render()
 	}
 
 	sceneRoot->Update();
+
+	ImGui::ShowDemoWindow();
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
