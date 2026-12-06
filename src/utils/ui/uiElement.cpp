@@ -5,34 +5,6 @@
 #include "uiElement.h"
 #include "../scene/scene.h"
 
-void GUIWindow::Render()
-{
-	ImGui::Begin(name.c_str());
-	for (auto &child : children) {
-		child->Render();
-	}
-	ImGui::End();
-}
-
-void CollapsingHeader::Render()
-{
-	if (ImGui::CollapsingHeader(name.c_str())) {
-		for (auto &child : children) {
-			child->Render();
-		}
-	}
-}
-
-void Text::Render()
-{
-	ImGui::Text(text.c_str());
-}
-
-void SeparatorText::Render()
-{
-	ImGui::SeparatorText(text.c_str());
-}
-
 void BlockUIElement::AddChild(UIElement* element)
 {
 	children.push_back(element);
@@ -49,8 +21,16 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 {
 	Scene* activeScene = Scene::activeScene;
 
-	for (auto &child : node.children()) {
+	for (auto& child : node.children()) {
 		const char* childName = child.name();
+		const char* sameLine = child.attribute("sameLine").value();
+		bool onSameLine;
+		if (strcmp(sameLine, "1") == 0 || strcmp(sameLine, "true") == 0) {
+			onSameLine = true;
+		}
+		else {
+			onSameLine = false;
+		}
 
 		if (strcmp(childName, "CollapsingHeader") == 0) {
 			const char* name = child.attribute("name").value();
@@ -63,7 +43,7 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 		else if (strcmp(childName, "Text") == 0) {
 			const char* xmlText = child.text().get();
 
-			Text* text = new Text(xmlText);
+			Text* text = new Text(xmlText, onSameLine);
 
 			AddChild(text);
 		}
@@ -93,7 +73,7 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 				inputType = INPUT_FLOAT;
 				activeScene->SetFloat(value, strtof(defaultValue, nullptr));
 			}
-			Input* input = new Input(text, inputType, value);
+			Input* input = new Input(text, inputType, value, onSameLine);
 
 			AddChild(input);
 		}
@@ -109,7 +89,7 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 				activeScene->SetBool(value, false);
 			}
 
-			Checkbox* checkbox = new Checkbox(text, value);
+			Checkbox* checkbox = new Checkbox(text, value, onSameLine);
 
 			AddChild(checkbox);
 		}
@@ -125,11 +105,41 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 				activeScene->SetInt(value, strtol(defaultValue, nullptr, 10));
 			}
 
-			Radio* radio = new Radio(text, value, strtol(setTo, nullptr, 10));
+			Radio* radio = new Radio(text, value, strtol(setTo, nullptr, 10), onSameLine);
 
 			AddChild(radio);
 		}
 	}
+}
+
+void GUIWindow::Render()
+{
+	ImGui::Begin(name.c_str());
+	for (auto &child : children) {
+		child->Render();
+	}
+	ImGui::End();
+}
+
+void CollapsingHeader::Render()
+{
+	if (ImGui::CollapsingHeader(name.c_str())) {
+		for (auto &child : children) {
+			child->Render();
+		}
+	}
+}
+
+void Text::Render()
+{
+	ImGui::Text(text.c_str());
+
+	if (sameLine) ImGui::SameLine();
+}
+
+void SeparatorText::Render()
+{
+	ImGui::SeparatorText(text.c_str());
 }
 
 void Input::Render()
@@ -147,16 +157,22 @@ void Input::Render()
 		ImGui::InputFloat(text.c_str(), &activeScene->variablesFloat[value]);
 		break;
 	}
+
+	if (sameLine) ImGui::SameLine();
 }
 
 void Checkbox::Render()
 {
 	Scene* activeScene = Scene::activeScene;
 	ImGui::Checkbox(text.c_str(), &activeScene->variablesBool[value]);
+
+	if (sameLine) ImGui::SameLine();
 }
 
 void Radio::Render()
 {
 	Scene* activeScene = Scene::activeScene;
 	ImGui::RadioButton(text.c_str(), &activeScene->variablesInt[value], setTo);
+	
+	if (sameLine) ImGui::SameLine();
 }

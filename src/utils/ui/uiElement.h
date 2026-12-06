@@ -17,7 +17,12 @@ public:
 };
 
 class InlineUIElement : public UIElement {
-
+public:
+	InlineUIElement(bool sameLine = false) : sameLine(sameLine)
+	{
+	}
+protected:
+	bool sameLine;
 };
 
 class BlockUIElement : public UIElement {
@@ -53,7 +58,7 @@ private:
 
 class Text : public InlineUIElement {
 public:
-	Text(std::string text) : text(text)
+	Text(std::string text, bool sameLine = false) : text(text), InlineUIElement(sameLine)
 	{
 	}
 
@@ -75,8 +80,8 @@ private:
 
 class Input : public InlineUIElement {
 public:
-	Input(std::string text, InputType type, std::string value) :
-		text(text), type(type), value(value)
+	Input(std::string text, InputType type, std::string value, bool sameLine = false) :
+		text(text), type(type), value(value), InlineUIElement(sameLine)
 	{
 	}
 
@@ -88,7 +93,8 @@ protected:
 
 class Checkbox : public Input {
 public:
-	Checkbox(std::string text, std::string value) : Input(text, (InputType)INPUT_BOOL, value)
+	Checkbox(std::string text, std::string value, bool sameLine = false) :
+		Input(text, (InputType)INPUT_BOOL, value, sameLine)
 	{
 	}
 
@@ -97,7 +103,8 @@ public:
 
 class Radio : public InlineUIElement {
 public:
-	Radio(std::string text, std::string value, int setTo) : text(text), value(value), setTo(setTo)
+	Radio(std::string text, std::string value, int setTo, bool sameLine = false) :
+		text(text), value(value), setTo(setTo), InlineUIElement(sameLine)
 	{
 	}
 
