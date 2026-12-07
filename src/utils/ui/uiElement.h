@@ -118,3 +118,17 @@ private:
 	std::string text, value;
 	int setTo;
 };
+
+class Button : public InlineUIElement {
+public:
+	// can be nullptr for now, will have to see how to create callbacks
+	// and attach them to buttons later on
+	Button(std::string text, void (*callbackFunc)() = nullptr) : text(text), callbackFunc(callbackFunc)
+	{
+	}
+
+	void Render() override;
+private:
+	std::string text;
+	void (*callbackFunc)();
+};

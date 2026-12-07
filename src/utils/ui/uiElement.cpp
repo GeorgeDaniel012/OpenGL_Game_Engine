@@ -109,6 +109,14 @@ void BlockUIElement::AddDescendants(pugi::xml_node node)
 
 			AddChild(radio);
 		}
+		else if (strcmp(childName, "Button") == 0) {
+			const char* text = child.attribute("text").value();
+			const char* onClick = child.attribute("onClick").value();
+
+			Button* button = new Button(text);
+
+			AddChild(button);
+		}
 	}
 }
 
@@ -190,4 +198,11 @@ void Radio::Render()
 	ImGui::RadioButton(text.c_str(), &activeScene->variablesInt[value], setTo);
 	
 	if (sameLine) ImGui::SameLine();
+}
+
+void Button::Render()
+{
+	if (ImGui::Button(text.c_str())) {
+		if (callbackFunc) callbackFunc();
+	}
 }
