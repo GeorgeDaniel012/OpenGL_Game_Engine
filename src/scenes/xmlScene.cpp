@@ -9,7 +9,7 @@
 void XMLScene::Init()
 {
 	glViewport(0, 0, 800, 600);
-	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	//glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 }
 
 void XMLScene::Render()
@@ -37,6 +37,10 @@ void XMLScene::Render()
 	}
 
 	sceneRoot->Update();
+
+	for (auto& guiWindow : guiWindows) {
+		guiWindow->Render();
+	}
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -77,6 +81,8 @@ void XMLScene::ProcessInput(float deltaTime)
 
 void XMLScene::Load(GLFWwindow* window)
 {
+	activeScene = this;
+
 	pugi::xml_document doc;
 
 	if (!doc.load_file(xmlPath, pugi::encoding_utf8)) {
@@ -150,18 +156,18 @@ void XMLScene::Load(GLFWwindow* window)
 
 	sceneRoot = new SceneRoot();
 
-	for (auto resource : sceneNode.child("Resources").children()) {
-		const char* resourceName = resource.attribute("name").value();
+	for (auto resourceNode : sceneNode.child("Resources").children()) {
+		const char* resourceName = resourceNode.attribute("name").value();
 
-		if (strcmp(resource.name(), "Shader") == 0) {
-			const char* vertPath = resource.attribute("vert-path").value();
-			const char* fragPath = resource.attribute("frag-path").value();
-			const char* geomPath = resource.attribute("geom-path").value();
+		if (strcmp(resourceNode.name(), "Shader") == 0) {
+			const char* vertPath = resourceNode.attribute("vert-path").value();
+			const char* fragPath = resourceNode.attribute("frag-path").value();
+			const char* geomPath = resourceNode.attribute("geom-path").value();
 
 			shaders[resourceName] = new Shader(vertPath, fragPath, geomPath);
 		}
 		else {
-			const char* modelPath = resource.attribute("path").value();
+			const char* modelPath = resourceNode.attribute("path").value();
 
 			models[resourceName] = new Model(modelPath);
 		}
@@ -170,6 +176,27 @@ void XMLScene::Load(GLFWwindow* window)
 	}
 
 	AddDescendants(sceneRoot, sceneNode.child("Objects"));
+
+	for (auto guiWindowNode : sceneNode.child("GUI").children("GUIWindow")) {
+		const char* guiWindowName = guiWindowNode.attribute("name").value();
+
+		const char* xPosStr = guiWindowNode.attribute("xPos").value();
+		float xPos = strtof(xPosStr, nullptr);
+
+		const char* yPosStr = guiWindowNode.attribute("yPos").value();
+		float yPos = strtof(yPosStr, nullptr);
+		
+		const char* widthStr = guiWindowNode.attribute("width").value();
+		float width = strtof(widthStr, nullptr);
+		
+		const char* heightStr = guiWindowNode.attribute("height").value();
+		float height = strtof(heightStr, nullptr);
+
+		GUIWindow* guiWindow = new GUIWindow(std::string(guiWindowName), xPos, yPos, width, height);
+		guiWindow->AddDescendants(guiWindowNode);
+
+		guiWindows.push_back(guiWindow);
+	}
 
 	Scene::Load(window);
 }

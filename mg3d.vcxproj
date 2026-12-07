@@ -138,6 +138,7 @@
     <ClCompile Include="include\imgui\imgui_draw.cpp" />
     <ClCompile Include="include\imgui\imgui_impl_glfw.cpp" />
     <ClCompile Include="include\imgui\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="include\imgui\imgui_stdlib.cpp" />
     <ClCompile Include="include\imgui\imgui_tables.cpp" />
     <ClCompile Include="include\imgui\imgui_widgets.cpp" />
     <ClCompile Include="src\glad.c" />
@@ -151,6 +152,7 @@
     <ClCompile Include="src\utils\scene\scene.cpp" />
     <ClCompile Include="src\utils\shader.cpp" />
     <ClCompile Include="src\utils\texture_manip.cpp" />
+    <ClCompile Include="src\utils\ui\uiElement.cpp" />
     <ClCompile Include="src\utils\utils.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -160,6 +162,7 @@
     <ClInclude Include="include\imgui\imgui_impl_opengl3.h" />
     <ClInclude Include="include\imgui\imgui_impl_opengl3_loader.h" />
     <ClInclude Include="include\imgui\imgui_internal.h" />
+    <ClInclude Include="include\imgui\imgui_stdlib.h" />
     <ClInclude Include="include\imgui\imstb_rectpack.h" />
     <ClInclude Include="include\imgui\imstb_textedit.h" />
     <ClInclude Include="include\imgui\imstb_truetype.h" />
@@ -173,6 +176,7 @@
     <ClInclude Include="src\utils\scene\scene.h" />
     <ClInclude Include="src\utils\shader.h" />
     <ClInclude Include="src\utils\texture_manip.h" />
+    <ClInclude Include="src\utils\ui\uiElement.h" />
     <ClInclude Include="src\utils\utils.h" />
   </ItemGroup>
   <ItemGroup>

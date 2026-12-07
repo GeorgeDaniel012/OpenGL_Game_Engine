@@ -7,14 +7,25 @@
 #include "../mesh.h"
 #include "../object.h"
 #include <pugixml/pugixml.hpp>
+#include "../ui/uiElement.h"
 
 class Scene : public InputController {
 public:
+	Scene()
+	{
+	}
+
+	static Scene* activeScene;
 	static float CalculateDeltaTime();
 
 	void Load(GLFWwindow* window);
 	void Unload();
 	void AddDescendants(Object* parent, pugi::xml_node node);
+
+	void SetInt(std::string var, int value);
+	void SetFloat(std::string var, float value);
+	void SetString(std::string var, std::string value);
+	void SetBool(std::string var, bool value);
 
 	virtual void Init() = 0;
 	virtual void Render() = 0;
@@ -25,6 +36,12 @@ public:
 	std::unordered_map<std::string, Shader*> shaders;
 	std::vector<glm::vec3> lightPos, lightColors;
 	Object* sceneRoot;
+	std::vector<GUIWindow*> guiWindows;
+
+	std::unordered_map<std::string, int> variablesInt;
+	std::unordered_map<std::string, float> variablesFloat;
+	std::unordered_map<std::string, std::string> variablesString;
+	std::unordered_map<std::string, bool> variablesBool;
 private:
 	static float lastTime, deltaTime;
 };
