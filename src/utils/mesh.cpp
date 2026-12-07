@@ -166,6 +166,18 @@ std::vector<Texture> Model::GetMaterialTextures(aiMaterial* mat, aiTextureType t
 {
 	std::vector<Texture> textures;
 
+	if (mat->GetTextureCount(type) == 0) {
+		Texture diffuseTexture;
+		diffuseTexture.id = LoadTexture(".", "resources/textures/Checkerboard_pattern.jpg");
+		diffuseTexture.type = "texture_diffuse";
+		textures.push_back(diffuseTexture);
+
+		Texture specularTexture;
+		specularTexture.id = LoadTexture(".", "resources/textures/Checkerboard_pattern.jpg");
+		specularTexture.type = "texture_specular";
+		textures.push_back(specularTexture);
+	}
+
 	for (int j = 0; j < mat->GetTextureCount(type); j++) {
 		aiString str;
 		mat->GetTexture(type, j, &str);
