@@ -6,9 +6,21 @@
 #include <glm/vec3.hpp>
 #include "texture_manip.h"
 #include "mesh.h"
+#include "utils.h"
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material)
-	: vertices(vertices), indices(indices), material(material)
+Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
+	Sphere& boundingSphere)
+	: vertices(vertices), indices(indices), material(material), boundingSphere(boundingSphere)
+{
+	GenerateArraysBuffers();
+}
+
+Sphere Mesh::GetBoundingSphere()
+{
+	return boundingSphere;
+}
+
+void Mesh::GenerateArraysBuffers()
 {
 	glGenVertexArrays(1, &VAO);
 	glBindVertexArray(VAO);
@@ -67,6 +79,7 @@ void Mesh::Render(Shader* shader)
 	glBindVertexArray(0);
 }
 
+
 Model::Model(std::string path)
 {
 	Assimp::Importer import;
@@ -82,10 +95,15 @@ Model::Model(std::string path)
 	ProcessNode(scene->mRootNode, scene);
 }
 
-void Model::Draw(Shader* shader)
+void Model::Draw(Shader* shader, const Frustum &cameraFrustum, const glm::mat4& modelMatrix)
 {
 	for (auto& mesh : meshes) {
-		mesh.Render(shader);
+		if (mesh.GetBoundingSphere().IntersectsFrustum(cameraFrustum, modelMatrix)) {
+			mesh.Render(shader);
+		}
+		else {
+			std::cout << "mesh not rendered" << std::endl;
+		}
 	}
 }
 
@@ -106,6 +124,9 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
 	Material material;
+
+	glm::vec3 center(0);
+	float radius = 0;
 
 	for (int i = 0; i < mesh->mNumVertices; i++) {
 		Vertex vert;
@@ -131,8 +152,25 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		else
 			vert.texCoords = glm::vec2(0);
 
+		center += vert.position;
+
 		vertices.push_back(vert);
 	}
+
+	// calculating center and radius of bounding sphere
+	center /= mesh->mNumVertices;
+	for (int i = 0; i < mesh->mNumVertices; i++) {
+		glm::vec3 vert(
+			mesh->mVertices[i].x,
+			mesh->mVertices[i].y,
+			mesh->mVertices[i].z
+		);
+
+		float dist = glm::distance(center, vert);
+		if (dist > radius) radius = dist;
+	}
+
+	Sphere boundingSphere{ center, radius };
 
 	for (int i = 0; i < mesh->mNumFaces; i++) {
 		aiFace face = mesh->mFaces[i];
@@ -159,7 +197,7 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	return Mesh(vertices, indices, material);
+	return Mesh(vertices, indices, material, boundingSphere);
 }
 
 std::vector<Texture> Model::GetMaterialTextures(aiMaterial* mat, aiTextureType type)

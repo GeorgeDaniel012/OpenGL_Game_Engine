@@ -24,7 +24,7 @@ void XMLScene::Render()
 	ImGui::NewFrame();
 
 	glm::mat4 viewMatrix = camera.GetViewMatrix();
-	glm::mat4 projMatrix = glm::perspective(glm::radians(45.f), 800.f / 600.f, 0.1f, 100.f);
+	glm::mat4 projMatrix = glm::perspective(glm::radians(45.f), wp.width * 1.f / wp.height, 0.1f, 100.f);
 
 	for (auto &shader : shaders) {
 		shader.second->Use();
@@ -37,7 +37,7 @@ void XMLScene::Render()
 		shader.second->SetUniform("lightCount", (int)glm::min(lightPos.size(), lightColors.size()));
 	}
 
-	sceneRoot->Update();
+	sceneRoot->Update(camera.GetCameraFrustum(wp.width * 1.f / wp.height));
 
 	for (auto& guiWindow : guiWindows) {
 		guiWindow->Render();

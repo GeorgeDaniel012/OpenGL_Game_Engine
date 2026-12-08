@@ -4,6 +4,7 @@
 #include <glm/vec4.hpp>
 #include <glm/mat4x4.hpp>
 #include "input_controller.h"
+#include "../utils.h"
 
 class Camera : public InputController {
 public:
@@ -14,7 +15,11 @@ public:
 	Camera(GLFWwindow* window, glm::vec3 position, glm::vec3 rotation);
 
 	glm::mat4 GetViewMatrix();
-	glm::vec3 GetDirection();
+	glm::vec3 GetFrontVector();
+	glm::vec3 GetRightVector();
+	glm::vec3 GetUpVector();
+	const Frustum GetCameraFrustum(float aspectRatio);
+
 	void SetPosition(glm::vec3 position);
 	void SetRotation(glm::vec3 rotation);
 	void SetSpeed(float speed);
