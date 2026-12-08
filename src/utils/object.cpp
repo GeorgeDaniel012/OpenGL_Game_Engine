@@ -23,13 +23,13 @@ void Object::RemoveChild(Object* obj)
 	);
 }
 
-void Object::Update()
+void Object::Update(const Frustum& frustum)
 {
 	ComputeModelMatrix();
-	this->Draw();
+	this->Draw(frustum);
 
 	for (auto &child : children) {
-		child->Update();
+		child->Update(frustum);
 	}
 }
 
@@ -58,10 +58,10 @@ glm::mat4 Object::GetLocalModelMatrix()
 	return modelMatrix;
 }
 
-void ModelObject::Draw()
+void ModelObject::Draw(const Frustum& frustum)
 {
 	shader->Use();
 	shader->SetUniform("modelMatrix", modelMatrix);
 
-	model->Draw(shader);
+	model->Draw(shader, frustum, modelMatrix);
 }

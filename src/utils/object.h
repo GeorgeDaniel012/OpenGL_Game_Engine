@@ -22,12 +22,12 @@ public:
 	void AddChild(Object* obj);
 	void RemoveChild(Object* obj);
 
-	void Update();
+	void Update(const Frustum& frustum);
 	void ComputeModelMatrix();
 	glm::mat4 GetModelMatrix();
 	glm::mat4 GetLocalModelMatrix();
 
-	virtual void Draw() = 0;
+	virtual void Draw(const Frustum& frustum) = 0;
 protected:
 	glm::mat4 modelMatrix = glm::mat4(1);
 };
@@ -38,7 +38,7 @@ public:
 	{
 	}
 
-	void Draw() override {}
+	void Draw(const Frustum& frustum) override {}
 };
 
 class ModelObject : public Object {
@@ -50,7 +50,7 @@ public:
 
 	Model* model;
 
-	void Draw() override;
+	void Draw(const Frustum& frustum) override;
 };
 
 class Light : public Object {
@@ -62,5 +62,5 @@ public:
 
 	glm::vec3 color;
 
-	void Draw() override {}
+	void Draw(const Frustum& frustum) override {}
 };

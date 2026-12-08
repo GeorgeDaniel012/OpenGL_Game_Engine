@@ -67,11 +67,11 @@ void MainScene::Render() {
 	//models["box"]->Draw(shaders["shader1"]);
 	//models["cone"]->Draw(shaders["shader1"]);
 	//models["skull"]->Draw(shaders["shader1"]);
-	models["pony"]->Draw(shaders["shader1"]);
+	//models["pony"]->Draw(shaders["shader1"]);
 
 	modelMatrix = glm::translate(glm::mat4(1), lightPos[0]);
 	shaders["shader1"]->SetUniform("modelMatrix", modelMatrix);
-	models["sphere"]->Draw(shaders["shader1"]);
+	//models["sphere"]->Draw(shaders["shader1"]);
 
 	ImGui::Render();
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

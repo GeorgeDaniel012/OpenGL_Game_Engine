@@ -6,19 +6,18 @@
 #include <glm/vec3.hpp>
 #include "texture_manip.h"
 #include "mesh.h"
+#include "utils.h"
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material)
-	: vertices(vertices), indices(indices), material(material)
+Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
+	Sphere& boundingSphere)
+	: vertices(vertices), indices(indices), material(material), boundingSphere(boundingSphere)
 {
 	GenerateArraysBuffers();
 }
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
-	glm::vec3 boundingSphereCenter, float boundingSphereRadius)
-	: vertices(vertices), indices(indices), material(material),
-	boundingSphereCenter(boundingSphereCenter), boundingSphereRadius(boundingSphereRadius)
+Sphere Mesh::GetBoundingSphere()
 {
-	GenerateArraysBuffers();
+	return boundingSphere;
 }
 
 void Mesh::GenerateArraysBuffers()
@@ -96,10 +95,15 @@ Model::Model(std::string path)
 	ProcessNode(scene->mRootNode, scene);
 }
 
-void Model::Draw(Shader* shader)
+void Model::Draw(Shader* shader, const Frustum &cameraFrustum, const glm::mat4& modelMatrix)
 {
 	for (auto& mesh : meshes) {
-		mesh.Render(shader);
+		if (mesh.GetBoundingSphere().IntersectsFrustum(cameraFrustum, modelMatrix)) {
+			mesh.Render(shader);
+		}
+		else {
+			std::cout << "mesh not rendered" << std::endl;
+		}
 	}
 }
 
@@ -165,8 +169,8 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		float dist = glm::distance(center, vert);
 		if (dist > radius) radius = dist;
 	}
-	std::cout << mesh->mName.C_Str() << ": " << radius << std::endl;
-	std::cout << center.x << ' ' << center.y << ' ' << center.z << std::endl;
+
+	Sphere boundingSphere{ center, radius };
 
 	for (int i = 0; i < mesh->mNumFaces; i++) {
 		aiFace face = mesh->mFaces[i];
@@ -193,7 +197,7 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	return Mesh(vertices, indices, material, center, radius);
+	return Mesh(vertices, indices, material, boundingSphere);
 }
 
 std::vector<Texture> Model::GetMaterialTextures(aiMaterial* mat, aiTextureType type)

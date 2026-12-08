@@ -3,6 +3,7 @@
 #include "camera.h"
 #include "input_manager.h"
 #include <imgui/imgui.h>
+#include "../utils.h"
 
 Camera::Camera(GLFWwindow* window)
 {
@@ -22,12 +23,12 @@ glm::mat4 Camera::GetViewMatrix()
 {
 	return glm::lookAt(
 		position,
-		position + GetDirection(),
+		position + GetFrontVector(),
 		glm::vec3(0, 1, 0)
 	);
 }
 
-glm::vec3 Camera::GetDirection()
+glm::vec3 Camera::GetFrontVector()
 {
 	glm::vec3 direction;
 	direction.x = cos(glm::radians(rotation.y)) * cos(glm::radians(rotation.x));
@@ -35,6 +36,39 @@ glm::vec3 Camera::GetDirection()
 	direction.z = sin(glm::radians(rotation.y)) * cos(glm::radians(rotation.x));
 
 	return glm::normalize(direction);
+}
+
+glm::vec3 Camera::GetRightVector()
+{
+	return glm::normalize(glm::cross(glm::vec3(0, 1, 0), GetFrontVector()));
+}
+
+glm::vec3 Camera::GetUpVector()
+{
+	return glm::normalize(glm::cross(GetFrontVector(), GetRightVector()));
+}
+
+const Frustum Camera::GetCameraFrustum(float aspectRatio)
+{
+	float zNear = 0.1f;
+	float zFar = 100.f;
+
+	Frustum frustum;
+	float halfVSide = zFar * tanf(glm::radians(45.f));
+	float halfHSide = halfVSide * aspectRatio;
+	glm::vec3 frontMultNear = zNear * GetFrontVector();
+	glm::vec3 frontMultFar = zFar * GetFrontVector();
+
+	frustum.near = { position + frontMultNear, glm::normalize(GetFrontVector()) };
+	frustum.far = { position + frontMultFar, glm::normalize(-GetFrontVector()) };
+
+	frustum.left = { position, -glm::normalize(glm::cross(GetUpVector(), frontMultFar + GetRightVector() * halfHSide)) };
+	frustum.right = { position, -glm::normalize(glm::cross(frontMultFar - GetRightVector() * halfHSide, GetUpVector())) };
+
+	frustum.top = { position, -glm::normalize(glm::cross(GetRightVector(), frontMultFar - GetUpVector() * halfVSide)) };
+	frustum.bottom = { position, -glm::normalize(glm::cross(frontMultFar + GetUpVector() * halfVSide, GetRightVector())) };
+
+	return frustum;
 }
 
 void Camera::SetPosition(glm::vec3 position)
@@ -59,20 +93,6 @@ void Camera::SetWindow(GLFWwindow*& window)
 
 void Camera::OnKeyPress(int key)
 {
-	//float currSpeed = speed * 0.016f;//deltaTime;
-
-	//if (key == GLFW_KEY_W)
-	//	position += currSpeed * GetDirection();
-	//if (key == GLFW_KEY_A)
-	//	position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
-	//if (key == GLFW_KEY_S)
-	//	position -= currSpeed * GetDirection();
-	//if (key == GLFW_KEY_D)
-	//	position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
-	//if (key == GLFW_KEY_Q)
-	//	position -= currSpeed * glm::vec3(0, 1, 0);
-	//if (key == GLFW_KEY_E)
-	//	position += currSpeed * glm::vec3(0, 1, 0);
 }
 
 void Camera::OnKeyRelease(int key)
@@ -133,15 +153,17 @@ void Camera::ProcessInput(float deltaTime)
 	float currSpeed = speed * deltaTime;
 
 	if (InputManager::instance->KeyHeld(GLFW_KEY_W))
-		position += currSpeed * GetDirection();
+		position += currSpeed * GetFrontVector();
 	if (InputManager::instance->KeyHeld(GLFW_KEY_A))
-		position -= currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+		position -= currSpeed * glm::normalize(glm::cross(GetFrontVector(), glm::vec3(0, 1, 0)));
 	if (InputManager::instance->KeyHeld(GLFW_KEY_S))
-		position -= currSpeed * GetDirection();
+		position -= currSpeed * GetFrontVector();
 	if (InputManager::instance->KeyHeld(GLFW_KEY_D))
-		position += currSpeed * glm::normalize(glm::cross(GetDirection(), glm::vec3(0, 1, 0)));
+		position += currSpeed * glm::normalize(glm::cross(GetFrontVector(), glm::vec3(0, 1, 0)));
 	if (InputManager::instance->KeyHeld(GLFW_KEY_Q))
-		position -= currSpeed * glm::vec3(0, 1, 0);
+		//position -= currSpeed * glm::vec3(0, 1, 0);
+		position -= currSpeed * GetUpVector();
 	if (InputManager::instance->KeyHeld(GLFW_KEY_E))
-		position += currSpeed * glm::vec3(0, 1, 0);
+		//position += currSpeed * glm::vec3(0, 1, 0);
+		position += currSpeed * GetUpVector();
 }

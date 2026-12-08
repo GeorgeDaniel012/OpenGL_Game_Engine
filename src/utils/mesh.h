@@ -6,6 +6,7 @@
 #include <vector>
 #include <assimp/scene.h>
 #include "shader.h"
+#include "utils.h"
 
 struct Vertex {
 	glm::vec3 position;
@@ -29,9 +30,9 @@ struct Material {
 
 class Mesh {
 public:
-	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material);
-	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
-		glm::vec3 boundingSphereCenter, float boundingSphereRadius);
+	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material, Sphere& boundingSphere);
+
+	Sphere GetBoundingSphere();
 
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
@@ -42,15 +43,14 @@ private:
 	void GenerateArraysBuffers();
 
 	unsigned int VAO, VBO, EBO;
-	glm::vec3 boundingSphereCenter;
-	float boundingSphereRadius;
+	Sphere boundingSphere;
 };
 
 class Model {
 public:
 	Model(std::string path);
 
-	void Draw(Shader* shader);
+	void Draw(Shader* shader, const Frustum& cameraFrustum, const glm::mat4& modelMatrix);
 private:
 	std::vector<Mesh> meshes;
 	std::string dir;
