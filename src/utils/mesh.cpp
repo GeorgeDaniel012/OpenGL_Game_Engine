@@ -10,6 +10,19 @@
 Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material)
 	: vertices(vertices), indices(indices), material(material)
 {
+	GenerateArraysBuffers();
+}
+
+Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
+	glm::vec3 boundingSphereCenter, float boundingSphereRadius)
+	: vertices(vertices), indices(indices), material(material),
+	boundingSphereCenter(boundingSphereCenter), boundingSphereRadius(boundingSphereRadius)
+{
+	GenerateArraysBuffers();
+}
+
+void Mesh::GenerateArraysBuffers()
+{
 	glGenVertexArrays(1, &VAO);
 	glBindVertexArray(VAO);
 
@@ -67,6 +80,7 @@ void Mesh::Render(Shader* shader)
 	glBindVertexArray(0);
 }
 
+
 Model::Model(std::string path)
 {
 	Assimp::Importer import;
@@ -107,6 +121,9 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 	std::vector<unsigned int> indices;
 	Material material;
 
+	glm::vec3 center(0);
+	float radius = 0;
+
 	for (int i = 0; i < mesh->mNumVertices; i++) {
 		Vertex vert;
 
@@ -131,8 +148,25 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		else
 			vert.texCoords = glm::vec2(0);
 
+		center += vert.position;
+
 		vertices.push_back(vert);
 	}
+
+	// calculating center and radius of bounding sphere
+	center /= mesh->mNumVertices;
+	for (int i = 0; i < mesh->mNumVertices; i++) {
+		glm::vec3 vert(
+			mesh->mVertices[i].x,
+			mesh->mVertices[i].y,
+			mesh->mVertices[i].z
+		);
+
+		float dist = glm::distance(center, vert);
+		if (dist > radius) radius = dist;
+	}
+	std::cout << mesh->mName.C_Str() << ": " << radius << std::endl;
+	std::cout << center.x << ' ' << center.y << ' ' << center.z << std::endl;
 
 	for (int i = 0; i < mesh->mNumFaces; i++) {
 		aiFace face = mesh->mFaces[i];
@@ -159,7 +193,7 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	return Mesh(vertices, indices, material);
+	return Mesh(vertices, indices, material, center, radius);
 }
 
 std::vector<Texture> Model::GetMaterialTextures(aiMaterial* mat, aiTextureType type)

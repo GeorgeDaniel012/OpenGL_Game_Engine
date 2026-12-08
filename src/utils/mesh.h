@@ -30,6 +30,8 @@ struct Material {
 class Mesh {
 public:
 	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material);
+	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, Material& material,
+		glm::vec3 boundingSphereCenter, float boundingSphereRadius);
 
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
@@ -37,7 +39,11 @@ public:
 
 	void Render(Shader* shader);
 private:
+	void GenerateArraysBuffers();
+
 	unsigned int VAO, VBO, EBO;
+	glm::vec3 boundingSphereCenter;
+	float boundingSphereRadius;
 };
 
 class Model {
