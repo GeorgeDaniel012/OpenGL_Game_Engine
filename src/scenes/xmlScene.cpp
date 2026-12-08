@@ -8,8 +8,9 @@
 
 void XMLScene::Init()
 {
-	glViewport(0, 0, 800, 600);
-	//glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	glfwSetWindowSize(window, wp.width, wp.height);
+	glfwSetWindowTitle(window, wp.title.c_str());
+	glViewport(0, 0, wp.width, wp.height);
 }
 
 void XMLScene::Render()
@@ -79,9 +80,9 @@ void XMLScene::ProcessInput(float deltaTime)
 {
 }
 
-void XMLScene::Load(GLFWwindow* window)
+void XMLScene::Load()
 {
-	activeScene = this;
+	Scene::Load();
 
 	pugi::xml_document doc;
 
@@ -110,12 +111,12 @@ void XMLScene::Load(GLFWwindow* window)
 
 	pugi::xml_node windowNode = sceneNode.child("Window");
 	if (windowNode) {
-		const char* windowName = windowNode.attribute("name").value();
+		const char* windowTitle = windowNode.attribute("title").value();
 		int windowWidth = windowNode.attribute("width").as_int();
 		int windowHeight = windowNode.attribute("height").as_int();
 
-		glfwSetWindowTitle(window, windowName);
-		glfwSetWindowSize(window, windowWidth, windowHeight);
+		SetWindowTitle(windowTitle);
+		SetWindowSize(windowWidth, windowHeight);
 	}
 
 	pugi::xml_node cameraNode = sceneNode.child("Camera");
@@ -197,6 +198,4 @@ void XMLScene::Load(GLFWwindow* window)
 
 		guiWindows.push_back(guiWindow);
 	}
-
-	Scene::Load(window);
 }

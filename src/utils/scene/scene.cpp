@@ -1,3 +1,4 @@
+#include <glad/glad.h>
 #include <imgui/imgui.h>
 #include <imgui/imgui_impl_glfw.h>
 #include <imgui/imgui_impl_opengl3.h>
@@ -18,20 +19,27 @@ float Scene::CalculateDeltaTime()
 	return deltaTime;
 }
 
-void Scene::Load(GLFWwindow* window)
+void Scene::Load()
 {
 	activeScene = this;
-	this->window = window;
-	camera.SetWindow(window);
-	InputManager::instance->AddController(this);
-	InputManager::instance->AddController(&this->camera);
-	Init();
 
-	while (!glfwWindowShouldClose(this->window))
+	glfwInit();
+
+	GLFWwindow* window = glfwCreateWindow(800, 600, "MG3D", NULL, NULL);
+	if (window == NULL)
 	{
-		Render();
-		InputManager::instance->ProcessInput(CalculateDeltaTime());
-		glfwPollEvents();
+		std::cout << "Failed to create GLFW window" << std::endl;
+		glfwTerminate();
+		exit(-1);
+	}
+	glfwMakeContextCurrent(window);
+
+	this->window = window;
+
+	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+	{
+		std::cout << "Failed to initialize GLAD" << std::endl;
+		exit(-1);
 	}
 }
 
@@ -41,6 +49,10 @@ void Scene::Unload()
 	this->window = nullptr;
 	InputManager::instance->RemoveController(&this->camera);
 	InputManager::instance->RemoveController(this);
+
+	ImGui_ImplOpenGL3_Shutdown();
+	ImGui_ImplGlfw_Shutdown();
+	ImGui::DestroyContext();
 }
 
 void Scene::AddDescendants(Object* parent, pugi::xml_node node)
@@ -147,4 +159,42 @@ void Scene::SetString(std::string var, std::string value)
 void Scene::SetBool(std::string var, bool value)
 {
 	variablesBool[var] = value;
+}
+
+void Scene::SetWindowSize(int width, int height)
+{
+	wp.width = width;
+	wp.height = height;
+	glfwSetWindowSize(window, width, height);
+}
+
+void Scene::SetWindowTitle(std::string title)
+{
+	wp.title = title;
+	glfwSetWindowTitle(window, title.c_str());
+}
+
+void Scene::Run()
+{
+	camera.SetWindow(window);
+
+	InputManager inputManager(window);
+	InputManager::instance->AddController(this);
+	InputManager::instance->AddController(&this->camera);
+
+	ImGui::CreateContext();
+	ImGui_ImplGlfw_InitForOpenGL(window, true);
+	ImGui_ImplOpenGL3_Init();
+
+	Init();
+
+	while (!glfwWindowShouldClose(this->window))
+	{
+		Render();
+		InputManager::instance->ProcessInput(CalculateDeltaTime());
+		glfwPollEvents();
+	}
+
+	glfwTerminate();
+	Unload();
 }

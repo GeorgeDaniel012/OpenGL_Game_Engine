@@ -152,7 +152,7 @@
     <ClCompile Include="src\utils\scene\scene.cpp" />
     <ClCompile Include="src\utils\shader.cpp" />
     <ClCompile Include="src\utils\texture_manip.cpp" />
-    <ClCompile Include="src\utils\ui\uiElement.cpp" />
+    <ClCompile Include="src\utils\ui\ui_element.cpp" />
     <ClCompile Include="src\utils\utils.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -176,8 +176,9 @@
     <ClInclude Include="src\utils\scene\scene.h" />
     <ClInclude Include="src\utils\shader.h" />
     <ClInclude Include="src\utils\texture_manip.h" />
-    <ClInclude Include="src\utils\ui\uiElement.h" />
+    <ClInclude Include="src\utils\ui\ui_element.h" />
     <ClInclude Include="src\utils\utils.h" />
+    <ClInclude Include="src\utils\window_properties.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\shaders\frag.glsl">
@@ -189,6 +190,7 @@
   </ItemGroup>
   <ItemGroup>
     <Xml Include="resources\scenes\scene1.xml" />
+    <Xml Include="resources\scenes\scene2.xml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,5 +1,5 @@
-<Scene name="Scene1" clear-color="0.1 0.2 0.3">
-	<Window name="Scene 1" width="800" height="600"/>
+<Scene name="Scene 1" clear-color="0.1 0.2 0.3">
+	<Window title="Scene 1" width="800" height="600"/>
 	<Resources>
 		<Shader vert-path="src/shaders/vert.glsl" frag-path="src/shaders/frag.glsl" name="shader1"/>
 		<Model path="resources/models/pony/Pony_cartoon.obj" name="pony"/>

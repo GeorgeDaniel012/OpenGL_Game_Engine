@@ -93,7 +93,7 @@
     <ClCompile Include="src\scenes\xmlScene.cpp">
       <Filter>Source Files\scenes</Filter>
     </ClCompile>
-    <ClCompile Include="src\utils\ui\uiElement.cpp">
+    <ClCompile Include="src\utils\ui\ui_element.cpp">
       <Filter>Source Files\utils\ui</Filter>
     </ClCompile>
     <ClCompile Include="include\imgui\imgui_stdlib.cpp">
@@ -161,11 +161,14 @@
     <ClInclude Include="src\scenes\xmlScene.h">
       <Filter>Source Files\scenes</Filter>
     </ClInclude>
-    <ClInclude Include="src\utils\ui\uiElement.h">
+    <ClInclude Include="src\utils\ui\ui_element.h">
       <Filter>Source Files\utils\ui</Filter>
     </ClInclude>
     <ClInclude Include="include\imgui\imgui_stdlib.h">
       <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\window_properties.h">
+      <Filter>Source Files\utils\scene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -178,6 +181,9 @@
   </ItemGroup>
   <ItemGroup>
     <Xml Include="resources\scenes\scene1.xml">
+      <Filter>Resource Files\scenes</Filter>
+    </Xml>
+    <Xml Include="resources\scenes\scene2.xml">
       <Filter>Resource Files\scenes</Filter>
     </Xml>
   </ItemGroup>

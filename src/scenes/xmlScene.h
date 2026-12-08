@@ -16,7 +16,7 @@ public:
 
 	void Init() override;
 	void Render() override;
-	void Load(GLFWwindow* window);
+	void Load();
 private:
 	const char* xmlPath;
 	const char* sceneName;
