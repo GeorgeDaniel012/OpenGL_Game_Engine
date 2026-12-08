@@ -5,6 +5,7 @@
 class InputManager {
 public:
 	InputManager(GLFWwindow* window);
+	~InputManager();
 
 	void AddController(InputController* controller);
 	void ClearControllers();

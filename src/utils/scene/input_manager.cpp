@@ -14,6 +14,13 @@ InputManager::InputManager(GLFWwindow* window)
 	glfwSetScrollCallback(window, MouseScrollCallback);
 }
 
+InputManager::~InputManager()
+{
+	if (instance == this) {
+		instance = nullptr;
+	}
+}
+
 void InputManager::AddController(InputController* controller)
 {
 	controllers.push_back(controller);

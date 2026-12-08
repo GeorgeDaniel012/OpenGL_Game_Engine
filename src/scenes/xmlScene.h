@@ -2,7 +2,7 @@
 
 class XMLScene : public Scene {
 public:
-	XMLScene(const char* xmlPath) : xmlPath(xmlPath)
+	XMLScene(std::string xmlPath) : xmlPath(xmlPath)
 	{
 	}
 
@@ -18,7 +18,6 @@ public:
 	void Render() override;
 	void Load();
 private:
-	const char* xmlPath;
-	const char* sceneName;
+	std::string xmlPath, sceneName;
 	glm::vec3 clearColor;
 };

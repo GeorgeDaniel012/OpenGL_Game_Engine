@@ -86,8 +86,10 @@ void XMLScene::Load()
 
 	pugi::xml_document doc;
 
-	if (!doc.load_file(xmlPath, pugi::encoding_utf8)) {
-		std::cout << "Failed to open scene" << std::endl;
+	if (!doc.load_file(xmlPath.c_str(), pugi::encoding_utf8)) {
+		std::cout << "Failed to open scene at " << xmlPath << std::endl;
+		Scene::Unload();
+		return;
 	}
 
 	pugi::xml_node sceneNode = doc.child("Scene");
@@ -172,8 +174,6 @@ void XMLScene::Load()
 
 			models[resourceName] = new Model(modelPath);
 		}
-
-		std::cout << "Added resource!" << std::endl;
 	}
 
 	AddDescendants(sceneRoot, sceneNode.child("Objects"));

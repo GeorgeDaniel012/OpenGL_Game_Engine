@@ -45,10 +45,29 @@ void Scene::Load()
 
 void Scene::Unload()
 {
+	for (auto &model : models) {
+		models[model.first] = nullptr;
+		delete model.second;
+	}
+
+	for (auto &shader : shaders) {
+		shaders[shader.first] = nullptr;
+		delete shader.second;
+	}
+
+	for (auto& guiWindow : guiWindows) {
+		delete guiWindow;
+	}
+	guiWindows.clear();
+
+	lightPos.clear();
+	lightColors.clear();
+
 	activeScene = nullptr;
 	this->window = nullptr;
 	InputManager::instance->RemoveController(&this->camera);
 	InputManager::instance->RemoveController(this);
+	delete InputManager::instance;
 
 	ImGui_ImplOpenGL3_Shutdown();
 	ImGui_ImplGlfw_Shutdown();
@@ -136,7 +155,6 @@ void Scene::AddDescendants(Object* parent, pugi::xml_node node)
 		}
 
 		parent->AddChild(obj);
-		std::cout << "Added object!" << std::endl;
 		AddDescendants(obj, child);
 	}
 }
@@ -178,7 +196,7 @@ void Scene::Run()
 {
 	camera.SetWindow(window);
 
-	InputManager inputManager(window);
+	new InputManager(window);
 	InputManager::instance->AddController(this);
 	InputManager::instance->AddController(&this->camera);
 

@@ -1,5 +1,5 @@
 <Scene name="Scene 1" clear-color="0.1 0.2 0.3">
-	<Window title="Scene 1" width="800" height="600"/>
+	<Window title="Scene 1" width="1600" height="1200"/>
 	<Resources>
 		<Shader vert-path="src/shaders/vert.glsl" frag-path="src/shaders/frag.glsl" name="shader1"/>
 		<Model path="resources/models/pony/Pony_cartoon.obj" name="pony"/>
@@ -10,30 +10,14 @@
 	<Objects>
 		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
 		
-		<Light color="0.8 0.6 0.2" position="-12 8 0" rotation="0 0 0" scale="1 1 1" shader="shader1">
+		<Light color="0.1 0.7 0.1" position="-6 5 0" rotation="0 0 0" scale="1 1 1" shader="shader1">
 			<ModelObject name="sphere" position="0 0 0" rotation="0 0 0" scale="1 1 1" shader="shader1"/>
 		</Light>
 	</Objects>
 	<GUI>
-		<GUIWindow name="Example" xPos="100" yPos="100" width="300" height="300">
-			<Text>Text example here!</Text>
-			<CollapsingHeader name="Config">
-				<SeparatorText text="Inputs"/>
-				<Input text="String input" type="string" value="configStr" defaultValue="hello!!!"/>
-				<Input text="Int input" type="int" value="configInt" defaultValue="12"/>
-				<Input text="Float input" type="float" value="configFloat" defaultValue="126.5"/>
-				<Checkbox text="Checkbox" value="configCheck" defaultValue="1"/>
-				<SeparatorText text="Radio Buttons"/>
-				<Radio text="Option 1" value="radioVal" setTo="0" isDefault="true" sameLine="true"/>
-				<Radio text="Option 2" value="radioVal" setTo="1" sameLine="true"/>
-				<Radio text="Option 3" value="radioVal" setTo="2"/>
-			</CollapsingHeader>
-			<Button text="Button" onClick=""/>
-		</GUIWindow>
-
-		<GUIWindow name="Example 2" xPos="400" yPos="100" width="200" height="100">
+		<GUIWindow name="Example" xPos="0" yPos="0" width="200" height="100">
 			<Text>Some other example text!</Text>
-			<Button text="Button" onClick=""/>
+			<Button text="Different button!" onClick=""/>
 		</GUIWindow>
 	</GUI>
 </Scene>
