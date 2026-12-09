@@ -1,17 +1,17 @@
 <Scene name="Scene 1" clear-color="0.1 0.2 0.3">
 	<Window title="Scene 1" width="1600" height="1200"/>
 	<Resources>
-		<Shader vert-path="src/shaders/vert.glsl" frag-path="src/shaders/frag.glsl" name="shader1"/>
+		<Shader vert-path="src/shaders/vert.glsl" frag-path="src/shaders/frag.glsl" name="defaultShader"/>
 		<Model path="resources/models/pony/Pony_cartoon.obj" name="pony"/>
-		<Model path="resources/models/sphere.obj" name="sphere"/>
+		<Model path="resources/models/skull.obj" name="skull"/>
 		<Model path="resources/models/box.obj" name="box"/>
 	</Resources>
 	<Camera position="10 5 0" rotation="0 180 0"/>
 	<Objects>
-		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="shader1"/>
+		<ModelObject name="pony" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01" shader="defaultShader"/>
 		
-		<Light color="0.1 0.7 0.1" position="-6 5 0" rotation="0 0 0" scale="1 1 1" shader="shader1">
-			<ModelObject name="sphere" position="0 0 0" rotation="0 0 0" scale="1 1 1" shader="shader1"/>
+		<Light color="0.1 0.7 0.1" position="-6 5 0" rotation="0 0 0" scale="1 1 1" shader="defaultShader">
+			<ModelObject name="skull" position="0 0 0" rotation="0 0 0" scale="1 1 1" shader="defaultShader"/>
 		</Light>
 	</Objects>
 	<GUI>

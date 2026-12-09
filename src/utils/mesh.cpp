@@ -98,12 +98,12 @@ Model::Model(std::string path)
 void Model::Draw(Shader* shader, const Frustum &cameraFrustum, const glm::mat4& modelMatrix)
 {
 	for (auto& mesh : meshes) {
-		if (mesh.GetBoundingSphere().IntersectsFrustum(cameraFrustum, modelMatrix)) {
+		//if (mesh.GetBoundingSphere().IntersectsFrustum(cameraFrustum, modelMatrix)) {
 			mesh.Render(shader);
-		}
-		else {
-			std::cout << "mesh not rendered" << std::endl;
-		}
+		//}
+		//else {
+			//std::cout << "mesh not rendered" << std::endl;
+		//}
 	}
 }
 

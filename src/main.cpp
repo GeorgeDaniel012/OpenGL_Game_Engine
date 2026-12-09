@@ -57,9 +57,4 @@ int main() {
 			scenes[selection - 1].Run();
 		}
 	}
-
-	//MainScene scene;
-	//XMLScene scene("resources/scenes/scene1.xml");
-	//scene.Load();
-	//scene.Run();
 }

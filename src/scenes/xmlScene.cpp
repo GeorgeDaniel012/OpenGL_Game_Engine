@@ -149,7 +149,7 @@ void XMLScene::Load()
 			};
 		}
 		else {
-			rotation = { 1, 1, 1 };
+			rotation = { 0, 0, 0 };
 			std::cout << "Invalid rotation for camera" << std::endl;
 		}
 

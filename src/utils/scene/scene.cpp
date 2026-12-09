@@ -9,6 +9,8 @@
 
 float Scene::lastTime = 0;
 float Scene::deltaTime = 0;
+float Scene::fpsCount = 0;
+float Scene::fpsTimer = 0;
 Scene* Scene::activeScene = nullptr;
 
 float Scene::CalculateDeltaTime()
@@ -33,6 +35,9 @@ void Scene::Load()
 		exit(-1);
 	}
 	glfwMakeContextCurrent(window);
+
+	// for vsync
+	glfwSwapInterval(0);
 
 	this->window = window;
 
@@ -72,6 +77,11 @@ void Scene::Unload()
 	ImGui_ImplOpenGL3_Shutdown();
 	ImGui_ImplGlfw_Shutdown();
 	ImGui::DestroyContext();
+
+	lastTime = 0;
+	deltaTime = 0;
+	fpsCount = 0;
+	fpsTimer = 0;
 }
 
 void Scene::AddDescendants(Object* parent, pugi::xml_node node)
@@ -211,6 +221,21 @@ void Scene::Run()
 		Render();
 		InputManager::instance->ProcessInput(CalculateDeltaTime());
 		glfwPollEvents();
+
+		fpsCount++;
+		fpsTimer += deltaTime;
+		float fps = fpsCount / fpsTimer;
+
+		if (fpsTimer < 0) {
+			deltaTime = 0;
+			fpsTimer = 0;
+		}
+		if (fpsTimer >= 0.25f) {
+			std::cout << fps << " FPS" << std::endl;
+
+			fpsCount = 0;
+			fpsTimer = 0;
+		}
 	}
 
 	glfwTerminate();

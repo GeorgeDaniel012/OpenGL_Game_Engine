@@ -186,5 +186,8 @@
     <Xml Include="resources\scenes\scene2.xml">
       <Filter>Resource Files\scenes</Filter>
     </Xml>
+    <Xml Include="resources\scenes\cullingExample.xml">
+      <Filter>Resource Files\scenes</Filter>
+    </Xml>
   </ItemGroup>
 </Project>

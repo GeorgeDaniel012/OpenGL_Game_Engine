@@ -50,5 +50,5 @@ public:
 	std::unordered_map<std::string, std::string> variablesString;
 	std::unordered_map<std::string, bool> variablesBool;
 private:
-	static float lastTime, deltaTime;
+	static float lastTime, deltaTime, fpsTimer, fpsCount;
 };
